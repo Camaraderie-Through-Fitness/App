@@ -1,4 +1,5 @@
 rules_version = '2';
+// CTF community app — Firestore rules. Last updated December 10, 2026.
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -106,7 +107,8 @@ service cloud.firestore {
     // Each member's cache setting: public = other members can see their stashed posts.
     match /cache/{uid} {
       allow read: if signedIn();
-      allow write: if isMe(uid) && request.resource.data.keys().hasOnly(['public']) && request.resource.data.public is bool;
+      allow create, update: if isMe(uid) && request.resource.data.keys().hasOnly(['public']) && request.resource.data.public is bool;
+      allow delete: if isMe(uid) || isAdmin();
     }
     match /cache/{uid}/posts/{pid} {
       allow read: if isMe(uid) || isAdmin()
