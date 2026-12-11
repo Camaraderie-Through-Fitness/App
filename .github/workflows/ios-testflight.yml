@@ -1,0 +1,126 @@
+# Builds the CTF iPhone app on a GitHub Mac and uploads it to TestFlight.
+# Start it from the Actions tab ("Run workflow"), or by pushing to the ios-release branch.
+# Needs three repository secrets: ASC_ISSUER_ID, ASC_KEY_ID, ASC_KEY_P8 (App Store Connect API key, Admin).
+name: iOS build to TestFlight
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ios-release]
+
+permissions:
+  contents: write   # lets the last step save a build log to the ci-logs branch
+
+concurrency:
+  group: ios-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 60
+    env:
+      TEAM_ID: 6CVCU9Q5Q3
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check secrets
+        run: |
+          L="$RUNNER_TEMP/build.log"
+          for v in ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8; do
+            if [ -z "${!v}" ]; then echo "error: missing repository secret $v" | tee -a "$L"; exit 1; fi
+          done
+          case "$ASC_KEY_P8" in *"BEGIN PRIVATE KEY"*) ;; *) echo "error: ASC_KEY_P8 does not look like the text of a .p8 key file" | tee -a "$L"; exit 1;; esac
+          echo "secrets present" | tee -a "$L"
+
+      - name: Pick Xcode 26
+        run: |
+          L="$RUNNER_TEMP/build.log"
+          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1 || true)
+          if [ -z "$X" ]; then
+            echo "error: no Xcode 26 on this runner. Installed:" | tee -a "$L"; ls -d /Applications/Xcode*.app | tee -a "$L"; exit 1
+          fi
+          sudo xcode-select -s "$X/Contents/Developer"
+          xcodebuild -version | tee -a "$L"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Capacitor
+        run: npm install --no-audit --no-fund 2>&1 | tee -a "$RUNNER_TEMP/build.log"
+
+      - name: Create the iOS project
+        run: |
+          L="$RUNNER_TEMP/build.log"
+          mkdir -p www
+          cp index.html privacy.html support.html accessibility.html logo.png manifest.webmanifest www/
+          npx cap add ios 2>&1 | tee -a "$L"
+          npx cap sync ios 2>&1 | tee -a "$L"
+
+      - name: Icon, splash screen and app settings
+        run: |
+          L="$RUNNER_TEMP/build.log"
+          A=ios/App/App/Assets.xcassets
+          ls "$A/AppIcon.appiconset" "$A/Splash.imageset" | tee -a "$L"
+          for f in "$A"/AppIcon.appiconset/*.png; do cp ios-build/AppIcon-1024.png "$f"; done
+          for f in "$A"/Splash.imageset/*.png; do cp ios-build/splash-2732.png "$f"; done
+          P=ios/App/App/Info.plist
+          /usr/libexec/PlistBuddy -c "Add :ITSAppUsesNonExemptEncryption bool false" "$P" 2>/dev/null || /usr/libexec/PlistBuddy -c "Set :ITSAppUsesNonExemptEncryption false" "$P"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName CTF" "$P" 2>/dev/null || /usr/libexec/PlistBuddy -c "Add :CFBundleDisplayName string CTF" "$P"
+          echo "build number: $GITHUB_RUN_NUMBER" | tee -a "$L"
+
+      - name: Write API key
+        run: printf '%s\n' "$ASC_KEY_P8" > "$RUNNER_TEMP/AuthKey.p8"
+
+      - name: Archive
+        run: |
+          cd ios/App
+          xcodebuild -workspace App.xcworkspace -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/AuthKey.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            DEVELOPMENT_TEAM="$TEAM_ID" CODE_SIGN_STYLE=Automatic \
+            TARGETED_DEVICE_FAMILY=1 \
+            CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" MARKETING_VERSION=1.0 \
+            archive 2>&1 | tee -a "$RUNNER_TEMP/build.log"
+
+      - name: Upload to App Store Connect (TestFlight)
+        run: |
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            -exportOptionsPlist ios-build/ExportOptions.plist \
+            -exportPath "$RUNNER_TEMP/export" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/AuthKey.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            2>&1 | tee -a "$RUNNER_TEMP/build.log"
+
+      - name: Save build log to the ci-logs branch
+        if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
+          PUSH_URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
+        run: |
+          rm -f "$RUNNER_TEMP/AuthKey.p8"
+          L="$RUNNER_TEMP/build.log"; touch "$L"
+          D="$RUNNER_TEMP/ci-logs"; mkdir -p "$D"; cd "$D"
+          git init -q; git checkout -q -b ci-logs
+          {
+            echo "iOS build #$GITHUB_RUN_NUMBER  status: $JOB_STATUS  commit: $GITHUB_SHA"
+            date -u
+            echo "--- error lines ---"
+            grep -n -i -E "error|failed|fail:|❌" "$L" | tail -100 || true
+            echo "--- last 300 lines ---"
+            tail -300 "$L"
+          } > latest.txt
+          git add latest.txt
+          git -c user.name="ctf-ci" -c user.email="ci@camaraderietf.org" commit -qm "iOS build #$GITHUB_RUN_NUMBER: $JOB_STATUS"
+          git push -q -f "$PUSH_URL" ci-logs

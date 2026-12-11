@@ -1,0 +1,14 @@
+{
+  "appId": "org.camaraderietf.app",
+  "appName": "CTF",
+  "webDir": "www",
+  "backgroundColor": "#0E1215",
+  "server": {
+    "url": "https://app.camaraderietf.org",
+    "cleartext": false
+  },
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#0E1215"
+  }
+}
