@@ -124,7 +124,7 @@ jobs:
             echo "iOS build #$GITHUB_RUN_NUMBER  status: $JOB_STATUS  commit: $GITHUB_SHA"
             date -u
             echo "--- error lines ---"
-            grep -n -i -E "error|failed|fail:|❌" "$L" | tail -100 || true
+            grep -n -E "error:|FAILED|SUCCEEDED" "$L" | grep -v -- "-Werror" | cut -c1-600 | tail -60 || true
             echo "--- last 300 lines ---"
             tail -300 "$L"
           } > latest.txt
