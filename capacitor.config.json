@@ -10,5 +10,6 @@
   "ios": {
     "contentInset": "never",
     "backgroundColor": "#0E1215"
-  }
+  },
+  "appendUserAgent": "CTFApp/1.0"
 }

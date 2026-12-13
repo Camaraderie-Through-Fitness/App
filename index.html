@@ -269,6 +269,7 @@ section[hidden]{display:none}
 dialog{border:0;border-radius:16px;padding:20px;max-width:520px;width:calc(100% - 28px);background:var(--surface);color:var(--ink)}
 dialog::backdrop{background:rgba(0,0,0,.45)}
 .install{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:520px;margin:0 auto;z-index:45;background:var(--surface);color:var(--ink);border-radius:18px;padding:18px;box-shadow:0 10px 40px rgba(0,0,0,.35);max-height:80vh;overflow:auto}
+.native #installSheet,.native #shareHomeHelp{display:none!important}
 .install-top{display:flex;gap:12px;align-items:center;padding-right:28px}
 .install-top img{border-radius:12px;flex:none}
 .install-top h3{font-size:1.3rem}
@@ -967,7 +968,7 @@ input[type=text],input[type=url],input[type=number],input[type=date],input[type=
     <button class="btn" id="shareNative" hidden>Share link</button>
     <button class="btn ghost" id="shareCopy">Copy link</button>
   </p>
-  <div class="form-group">
+  <div class="form-group" id="shareHomeHelp">
     <h4>Add it to your home screen</h4>
     <p style="margin-top:8px"><b>iPhone or iPad:</b> open the link in Safari, tap the Share button (square with an arrow), tap <b>View More</b>, then <b>Add to Home Screen</b>.</p>
     <p><b>Android:</b> open the link in Chrome, tap the <b>⋮</b> menu at the top right, then <b>Add to Home screen</b> or <b>Install app</b>.</p>
@@ -1444,6 +1445,9 @@ function rsvpButton(e, cls, cantStyle){
 }
 
 const IS_APPLE = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
+// Running inside the App Store / Play Store app (Capacitor wrapper), not a browser.
+const IS_NATIVE = !!(window.Capacitor && typeof window.Capacitor.isNativePlatform==="function" && window.Capacitor.isNativePlatform()) || /CTFApp\//.test(navigator.userAgent);
+if(IS_NATIVE) document.documentElement.classList.add("native");
 function mapsLink(addr){ const q=encodeURIComponent(addr); return IS_APPLE ? `https://maps.apple.com/?q=${q}` : `https://www.google.com/maps/search/?api=1&query=${q}`; }
 function dirBtn(e, style){ return e.address ? `<a class="btn small ghost" ${style||""} href="${esc(mapsLink(e.address))}" target="_blank" rel="noopener">Directions</a>` : ""; }
 
@@ -2450,9 +2454,9 @@ document.addEventListener("input", e=>{ const sid=e.target.dataset && e.target.d
 $("#dirSearch").addEventListener("input", ()=>renderMembers());
 
 // ---------- Pull to refresh ----------
-// Home-screen apps have no browser refresh, so pulling down at the top reloads.
+// Home-screen apps and the store app have no browser refresh, so pulling down at the top reloads.
 (function(){
-  const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  const standalone = IS_NATIVE || matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   if(!standalone) return;
   const el=$("#ptr"), img=el.querySelector("img"), MAX=110, TRIGGER=75;
   let startY=null, dy=0, busy=false;
@@ -2505,6 +2509,7 @@ function fillInstall(){
   const n=$("#installNow"); if(n) n.addEventListener("click", async ()=>{ if(!installEvt) return; installEvt.prompt(); const r=await installEvt.userChoice.catch(()=>null); installEvt=null; if(r && r.outcome==="accepted"){ try{ localStorage.setItem("ctfInstall","done"); }catch{} $("#installSheet").hidden=true; } else fillInstall(); });
 }
 function maybeInstallPrompt(){
+  if(IS_NATIVE) return; // already installed from the App Store
   const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   if(standalone || installPlatform()==="desktop") return;
   let st=null; try{ st=localStorage.getItem("ctfInstall"); }catch{}
