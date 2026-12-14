@@ -67,10 +67,19 @@
 .ctfh .evc .where{color:var(--ink);font-weight:600;margin-top:4px;font-size:1rem}
 .ctfh .evc p.d{color:var(--muted);margin-top:10px;font-size:1rem}
 .ctfh .note{color:var(--muted);margin-top:16px;font-size:.95rem}
-@media (max-width:900px){.ctfh .ev{grid-template-columns:1fr}}
+.ctfh .hero.split .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+.ctfh .hero-img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:16px;display:block;box-shadow:0 10px 30px -10px rgba(0,0,0,.6)}
+.ctfh .gal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+.ctfh .gal img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px;display:block}
+.ctfh .gal3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+.ctfh .gal3 figure{margin:0}
+.ctfh .gal3 img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block}
+.ctfh .gal3 figcaption{font-size:.95rem;color:var(--muted);margin-top:8px;font-weight:600}
+@media (max-width:900px){.ctfh .ev{grid-template-columns:1fr}.ctfh .hero.split .wrap{grid-template-columns:1fr}.ctfh .gal{grid-template-columns:1fr 1fr}.ctfh .gal3{grid-template-columns:1fr}}
 </style>
 <div class="ctfh">
-  <section class="hero"><div class="wrap">
+  <section class="hero split"><div class="wrap">
+    <div>
     <p class="eyebrow">Events · Gainesville, FL</p>
     <h1>Train with us.</h1>
     <p class="lede">Every workout is open to veterans, service members, and supporters, at any fitness level. RSVP in the CTF app so we know you're coming, and you'll get a reminder before it starts.</p>
@@ -78,6 +87,8 @@
       <a class="btn btn-brass" href="https://app.camaraderietf.org">See dates and RSVP in the app</a>
     </div>
     <p class="fine">Creating an account is free. Dates and times can change, and the app always has the latest.</p>
+    </div>
+    <img class="hero-img" src="https://app.camaraderietf.org/media/events/group.jpg" alt="A large CTF group after a workout at Echo of GHF" loading="eager">
   </div></section>
 
   <section class="sec"><div class="wrap">
@@ -106,8 +117,24 @@
   </div></section>
 
   <section class="sec"><div class="wrap">
+    <h2>What it looks like</h2>
+    <p class="sub">Real workouts, real people. Come as you are.</p>
+    <div class="gal">
+      <img src="https://app.camaraderietf.org/media/events/hyrox.jpg" alt="CTF members at the HYROX Training Club at GHF" loading="lazy">
+      <img src="https://app.camaraderietf.org/media/events/echo-day.jpg" alt="CTF members on the steps at Echo of GHF" loading="lazy">
+      <img src="https://app.camaraderietf.org/media/events/stretch.jpg" alt="A trainer leading CTF members through a cooldown stretch" loading="lazy">
+      <img src="https://app.camaraderietf.org/media/events/echo-night.jpg" alt="CTF members at Echo of GHF after an evening workout" loading="lazy">
+    </div>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
     <h2>Special events</h2>
     <p class="sub">Anniversary celebrations, game-day tailgates, family workouts, and more. They're announced in the app first, so turn on reminders and you won't miss them.</p>
+    <div class="gal3">
+      <figure><img src="https://app.camaraderietf.org/media/events/tailgate.jpg" alt="The CTF crowd at a game-day tailgate" loading="lazy"><figcaption>Game-day tailgate</figcaption></figure>
+      <figure><img src="https://app.camaraderietf.org/media/events/mogadishu.jpg" alt="CTF members after the Mogadishu Mile run" loading="lazy"><figcaption>Mogadishu Mile</figcaption></figure>
+      <figure><img src="https://app.camaraderietf.org/media/events/dinner.jpg" alt="CTF members at a community dinner" loading="lazy"><figcaption>Community events</figcaption></figure>
+    </div>
   </div></section>
 
   <div class="wrap">
