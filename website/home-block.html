@@ -47,6 +47,10 @@
 .ctfh .band-gold p{color:#5a4a26}
 .ctfh .band-quiet{background:#fff;border:1px solid var(--line)}
 .ctfh .band-quiet p{color:var(--muted)}
+.ctfh .vid{margin-top:64px}
+.ctfh .vid h2{font-size:clamp(1.9rem,3.6vw,2.6rem)}
+.ctfh .vid .sub{color:var(--muted);margin-top:8px}
+.ctfh .vid video{display:block;width:100%;aspect-ratio:16/9;margin-top:18px;border-radius:18px;background:#000;box-shadow:0 1px 2px rgba(30,36,25,.08),0 12px 30px -12px rgba(30,36,25,.45)}
 .ctfh .crisis{margin:40px 0 8px;text-align:center;color:var(--muted);font-size:1rem}
 .ctfh .crisis a{color:var(--ink);font-weight:700;text-decoration:underline}
 @media (max-width:900px){.ctfh .grid{grid-template-columns:1fr 1fr}}
@@ -96,6 +100,13 @@
     <div class="band band-gold">
       <div><h2>Back the mission</h2><p>CTF is all-volunteer. Donations pay for workouts, gym access, and getting veterans connected. Donations are tax-deductible. CTF is a 501(c)(3).</p></div>
       <a class="btn btn-dark" href="/donate">Donate</a>
+    </div>
+    <div class="vid">
+      <h2>Hear it from our founder</h2>
+      <p class="sub">Donte Jones, Army veteran (3rd Ranger Battalion) and founder of CTF, on why we do this.</p>
+      <video controls playsinline preload="none" poster="https://app.camaraderietf.org/media/ctf-story-poster.jpg">
+        <source src="https://app.camaraderietf.org/media/ctf-story.mp4" type="video/mp4">
+      </video>
     </div>
     <div class="band band-quiet">
       <div><h2>Honor the fallen</h2><p>We remember those who didn't come home, and we stand with their Gold Star families. Take a minute today to say their names.</p></div>
