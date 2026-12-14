@@ -654,7 +654,7 @@ input[type=text],input[type=url],input[type=number],input[type=date],input[type=
     <h2>Members</h2>
     <p class="hint">Members choose whether to show up here.</p>
     <div id="approvalNote"></div>
-    <div class="filter" id="dirFilter" role="group" aria-label="Filter members" hidden><button data-dir="all" aria-pressed="true">Everyone</button><button data-dir="mil" aria-pressed="false">Veterans &amp; military</button><button data-dir="bb" aria-pressed="false">Battle buddies</button><button type="button" class="tip" data-tip="battle" aria-label="What does battle buddy mean?">i</button></div>
+    <div class="filter" id="dirFilter" role="group" aria-label="Filter members" hidden><button data-dir="all" aria-pressed="true">Everyone</button><button data-dir="mil" aria-pressed="false">Veterans &amp; military</button><button data-dir="bb" aria-pressed="false">Friends</button><button type="button" class="tip" data-tip="battle" aria-label="What does friend mean?">i</button></div>
     <div class="dir-search" id="dirSearchWrap" hidden><input id="dirSearch" type="search" placeholder="Search by name, branch, or unit" aria-label="Search members" autocomplete="off"></div>
     <div id="bbRequests"></div>
     <div class="list" id="memberList"></div>
@@ -687,7 +687,7 @@ input[type=text],input[type=url],input[type=number],input[type=date],input[type=
       </div>
 
       <label for="pName">Your name</label><input id="pName" type="text" maxlength="60" autocomplete="name">
-      <div class="privacy-note">All members see your <b>name, photo, and whether you're a veteran or supporter</b> (plus branch). Everything else is only for your <b>battle buddies</b> <button type="button" class="tip" data-tip="battle" aria-label="What does battle buddy mean?">i</button>.</div>
+      <div class="privacy-note">All members see your <b>name, photo, and whether you're a veteran or supporter</b> (plus branch). Everything else is only for your <b>friends</b> <button type="button" class="tip" data-tip="battle" aria-label="What does friend mean?">i</button>.</div>
       <label for="pStatus">I am a <button type="button" class="tip" data-tip="status" aria-label="What does Active duty and Guard / Reserve mean?">i</button></label>
       <select id="pStatus"><option value="">Choose</option><option>Veteran</option><option>Active duty</option><option>Guard / Reserve</option><option>Military family</option><option>Supporter</option></select>
 
@@ -696,7 +696,7 @@ input[type=text],input[type=url],input[type=number],input[type=date],input[type=
         <label for="pBranch">Branch <span class="hint">(all members see this)</span></label>
         <select id="pBranch"><option value="">Choose</option><option>Army</option><option>Marine Corps</option><option>Navy</option><option>Air Force</option><option>Space Force</option><option>Coast Guard</option></select>
         <div class="two">
-          <p class="hint" style="grid-column:1/-1;margin:10px 0 0">Below here: battle buddies only.</p>
+          <p class="hint" style="grid-column:1/-1;margin:10px 0 0">Below here: friends only.</p>
           <div><label for="pRank">Rank <button type="button" class="tip" data-tip="rank" aria-label="What does rank mean?">i</button></label><input id="pRank" type="text" placeholder="SSG" maxlength="40"></div>
           <div><label for="pMos"><span id="pMosLabel">MOS</span> <button type="button" class="tip" data-tip="mos" aria-label="What does MOS mean?">i</button></label><input id="pMos" type="text" placeholder="11B Infantry" maxlength="60"></div>
         </div>
@@ -708,19 +708,19 @@ input[type=text],input[type=url],input[type=number],input[type=date],input[type=
       </div>
 
       <div class="form-group">
-        <h4>About <span class="hint">· battle buddies only</span></h4>
+        <h4>About <span class="hint">· friends only</span></h4>
         <label for="pAbout">A little about you</label><textarea id="pAbout" placeholder="What you're training for, what you're looking for" maxlength="600"></textarea>
       </div>
 
       <div class="form-group">
-        <h4>Links <span class="hint">· battle buddies only</span></h4>
+        <h4>Links <span class="hint">· friends only</span></h4>
         <label for="pLinkedin">LinkedIn</label><input id="pLinkedin" type="url" placeholder="linkedin.com/in/yourname">
         <label for="pFacebook">Facebook</label><input id="pFacebook" type="url" placeholder="facebook.com/yourname">
         <label for="pInstagram">Instagram</label><input id="pInstagram" type="url" placeholder="instagram.com/yourname">
       </div>
 
       <div class="form-group">
-        <h4>Contact <span class="hint">· battle buddies only</span></h4>
+        <h4>Contact <span class="hint">· friends only</span></h4>
         <label for="pReach">Best way to reach you</label><input id="pReach" type="text" placeholder="Phone or email" maxlength="120">
         <p class="hint">Only members see the member list.</p>
         <label class="check"><input type="checkbox" id="pListed"> Show me in the member list</label>
@@ -936,7 +936,7 @@ input[type=text],input[type=url],input[type=number],input[type=date],input[type=
 
 <dialog id="delDlg" aria-labelledby="delDlgH">
   <h3 id="delDlgH">Delete your account?</h3>
-  <p style="margin-top:8px">This permanently removes your profile, photo, RSVPs, story, comments, salutes, and battle buddy connections. It can't be undone.</p>
+  <p style="margin-top:8px">This permanently removes your profile, photo, RSVPs, story, comments, salutes, and friend connections. It can't be undone.</p>
   <div id="delPwWrap" hidden><label for="delPw">Enter your password to confirm</label><input id="delPw" type="password" autocomplete="current-password"></div>
   <p class="hint" id="delGoogleNote" hidden>You'll be asked to sign in with Google once more to confirm.</p>
   <label for="delConfirm">Type <b>DELETE</b> to confirm</label><input id="delConfirm" type="text" autocomplete="off" autocapitalize="characters">
@@ -1030,7 +1030,7 @@ input[type=text],input[type=url],input[type=number],input[type=date],input[type=
   <p style="margin-top:8px">CTF has posted a privacy policy and community rules. Please read them and agree to keep using the app.</p>
   <ul class="consent-list">
     <li>We collect only what's needed to run the community. We never sell it or show ads.</li>
-    <li>Your full profile is only for you, your battle buddies, and CTF admins.</li>
+    <li>Your full profile is only for you, your friends, and CTF admins.</li>
     <li>Zero tolerance for harassment, hate, threats, or explicit content. Report a post or block someone from the ⋯ menu.</li>
   </ul>
   <p><a href="privacy.html" target="_blank" rel="noopener"><b>Read the privacy policy and rules</b></a></p>
@@ -1194,7 +1194,7 @@ function renderOnboarding(){
     <p class="ob-sub">Let's set up your profile. It takes about a minute.</p>
     <ul class="ob-list">
       <li><span class="em" aria-hidden="true">🏋️</span><div><b>Train together</b><br><span class="hint">RSVP to monthly workouts at GHF and Diaz Boxing Club.</span></div></li>
-      <li><span class="em" aria-hidden="true">🤝</span><div><b>Find your people</b><br><span class="hint">Connect with veterans and supporters, and add battle buddies ${tipBtn("battle","battle buddy")}.</span></div></li>
+      <li><span class="em" aria-hidden="true">🤝</span><div><b>Find your people</b><br><span class="hint">Connect with veterans and supporters, and add friends ${tipBtn("battle","friend")}.</span></div></li>
       <li><span class="em" aria-hidden="true">🫡</span><div><b>Speak freely</b><br><span class="hint">Share what's on your mind in the Fox Hole.</span></div></li>
     </ul>
     <div class="ob-actions"><button class="btn" data-ob="next">Get started</button></div>`;
@@ -1214,7 +1214,7 @@ function renderOnboarding(){
   else h=`<h1 id="obHead">Your settings</h1>
     <p class="ob-sub">You can change these any time in your profile.</p>
     <label class="check"><input type="checkbox" id="obListed"${OB.listed?" checked":""}> Show me in the member list</label>
-    <p class="hint" style="margin:4px 0 0 30px">Turn this off to stay hidden. Battle buddies and admins can still see you.</p>
+    <p class="hint" style="margin:4px 0 0 30px">Turn this off to stay hidden. Friends and admins can still see you.</p>
     <label class="check"><input type="checkbox" id="obRemind"${OB.remind?" checked":""}> Email me a reminder the day before events I RSVP to</label>
     <label class="check ob-agree"><input type="checkbox" id="obAgree"${OB.agree?" checked":""}> <span>I agree to CTF's <a href="privacy.html" target="_blank" rel="noopener">privacy policy and community rules</a>, including zero tolerance for harassment, hate, threats, or explicit content.</span></label>
     <div class="ob-actions"><button class="btn ghost" data-ob="back">Back</button><button class="btn" data-ob="finish">Finish</button></div>
@@ -1345,7 +1345,7 @@ function firstOf(id){ const n=whoName(id); return n==="this member" ? n : n.spli
 async function setBlock(id, on, noAsk){
   if(!S.user || !id || id===uid()) return false;
   const nm=firstOf(id);
-  if(on && !noAsk && !confirm(`Block ${nm}? You won't see their posts, comments, or profile, and any battle buddy connection between you ends. They won't be told. You can unblock them from your account menu.`)) return false;
+  if(on && !noAsk && !confirm(`Block ${nm}? You won't see their posts, comments, or profile, and any friend connection between you ends. They won't be told. You can unblock them from your account menu.`)) return false;
   const ids=new Set(S.blocked); if(on) ids.add(id); else ids.delete(id);
   try{
     await setDoc(doc(fs,"blocks",uid()), {ids:[...ids].slice(0,500)});
@@ -1671,7 +1671,7 @@ function renderAdmin(){
     c.reports ? `<button class="tag" data-focus-admin="reportQueue">${c.reports} report${c.reports===1?"":"s"} to review</button>` : "",
     c.photos ? `<button class="tag" data-focus-admin="photoQueue">${c.photos} photo${c.photos===1?"":"s"} to approve</button>` : "",
     c.reimb ? `<button class="tag" data-focus-admin="reimbAdmin">${c.reimb} reimbursement request${c.reimb===1?"":"s"}</button>` : "",
-    bbPend ? `<span class="tag">${bbPend} battle buddy request${bbPend===1?"":"s"} pending</span>` : ""
+    bbPend ? `<span class="tag">${bbPend} friend request${bbPend===1?"":"s"} pending</span>` : ""
   ].filter(Boolean);
   $("#adminSum").innerHTML = bits.length ? bits.join("") : `<span class="tag">Nothing waiting on you</span>`;
 }
@@ -1703,10 +1703,10 @@ function fullProfile(id){
 }
 function bbButtons(id){
   switch(buddyState(id)){
-    case "none": return `<button class="btn small" data-bb-req="${esc(id)}">Request battle buddy</button>`;
-    case "sent": return `<span class="meta">Request sent</span><button class="btn small ghost" data-bb-del="${esc(id)}" data-bb-why="cancel">Cancel</button>`;
-    case "incoming": return `<button class="btn small" data-bb-acc="${esc(id)}">Accept battle buddy</button><button class="btn small ghost" data-bb-del="${esc(id)}" data-bb-why="decline">Decline</button>`;
-    case "buddy": return `<button class="btn small ghost" data-bb-del="${esc(id)}" data-bb-why="remove">Remove buddy</button>`;
+    case "none": return `<button class="btn small" data-bb-req="${esc(id)}">Send friend request</button>`;
+    case "sent": return `<span class="meta">Friend request sent</span><button class="btn small ghost" data-bb-del="${esc(id)}" data-bb-why="cancel">Cancel</button>`;
+    case "incoming": return `<button class="btn small" data-bb-acc="${esc(id)}">Accept friend request</button><button class="btn small ghost" data-bb-del="${esc(id)}" data-bb-why="decline">Decline</button>`;
+    case "buddy": return `<button class="btn small ghost" data-bb-del="${esc(id)}" data-bb-why="remove">Remove friend</button>`;
     default: return "";
   }
 }
@@ -1718,18 +1718,18 @@ function adminBuddyLine(id){
   const pairs=Object.values(S.allBuddies).filter(b=>Array.isArray(b.users) && b.users.includes(id));
   const acc=pairs.filter(b=>b.status==="accepted").map(b=>nameOf(b.users.find(u=>u!==id))).sort();
   const pend=pairs.filter(b=>b.status==="pending").length;
-  return `<p class="meta bb-admin">🤝 ${acc.length ? "Battle buddies: "+acc.map(esc).join(", ") : "No battle buddies yet"}${pend?` · ${pend} request${pend===1?"":"s"} pending`:""}</p>`;
+  return `<p class="meta bb-admin">🤝 ${acc.length ? "Friends: "+acc.map(esc).join(", ") : "No friends yet"}${pend?` · ${pend} request${pend===1?"":"s"} pending`:""}</p>`;
 }
 function renderBuddyAdmin(){
   const w=$("#bbAdminWrap"); if(!w) return;
   if(!S.admin || !S.approved){ w.innerHTML=""; return; }
-  if(S.allBuddiesErr){ w.innerHTML=`<div class="panel admin"><b>Battle buddy connections</b><p class="hint" style="margin:6px 0 0">Couldn't load these. The latest Firestore rules may not be published yet.</p></div>`; return; }
+  if(S.allBuddiesErr){ w.innerHTML=`<div class="panel admin"><b>Friend connections</b><p class="hint" style="margin:6px 0 0">Couldn't load these. The latest Firestore rules may not be published yet.</p></div>`; return; }
   if(!S.allBuddies){ w.innerHTML=""; return; }
   const all=Object.values(S.allBuddies||{}).filter(b=>Array.isArray(b.users) && b.users.length===2);
   const acc=all.filter(b=>b.status==="accepted").sort((a,b)=>(b.acceptedAt||0)-(a.acceptedAt||0));
   const pend=all.filter(b=>b.status==="pending").sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
   const wasOpen=!!(w.querySelector("details")||{}).open;
-  w.innerHTML=`<details class="panel admin bb-admin-panel"${wasOpen?" open":""}><summary><b>Battle buddy connections</b> <span class="meta">${acc.length} pair${acc.length===1?"":"s"}${pend.length?` · ${pend.length} pending`:""}</span></summary>
+  w.innerHTML=`<details class="panel admin bb-admin-panel"${wasOpen?" open":""}><summary><b>Friend connections</b> <span class="meta">${acc.length} pair${acc.length===1?"":"s"}${pend.length?` · ${pend.length} pending`:""}</span></summary>
     ${acc.length?acc.map(b=>`<div class="bb-pair">${esc(nameOf(b.users[0]))} <span aria-hidden="true">↔</span><span class="sr-only"> and </span> ${esc(nameOf(b.users[1]))}${b.acceptedAt?` <span class="meta">· since ${esc(fmtDay(b.acceptedAt))}</span>`:""}</div>`).join(""):`<p class="hint" style="margin:8px 0 0">No connections yet.</p>`}
     ${pend.length?`<h4 style="margin:12px 0 4px">Waiting on a reply</h4>`+pend.map(b=>`<div class="bb-pair">${esc(nameOf(b.from))} <span aria-hidden="true">→</span><span class="sr-only"> asked </span> ${esc(nameOf(b.to))}</div>`).join(""):""}
   </details>`;
@@ -1749,12 +1749,12 @@ function memberRow(id, _m, extra){
     <span class="tap" data-person="${esc(id)}" aria-hidden="true">${avatarHTML(m,"avatar-md")}</span>
     <div class="body">
       <h3 class="tap" data-person="${esc(id)}" tabindex="0" role="button" aria-label="${esc(m.name||"Member")}, open profile">${mil && full && m.rank ? esc(m.rank)+" " : ""}${esc(m.name||"Member")}${hookMark(id)}${atlasMark(id)}${st==="self"?" (you)":""}</h3>
-      <div>${hiddenTag}${noProfile}${st==="buddy"?`<span class="tag bb-tag">Battle buddy</span>`:""}${vBadge(id)}${status?`<span class="tag">${esc(status)}</span>`:""}${mil && m.branch && m.branch!=="Family / supporter"?`<span class="tag">${esc(m.branch)}</span>`:""}</div>
+      <div>${hiddenTag}${noProfile}${st==="buddy"?`<span class="tag bb-tag">Friend</span>`:""}${vBadge(id)}${status?`<span class="tag">${esc(status)}</span>`:""}${mil && m.branch && m.branch!=="Family / supporter"?`<span class="tag">${esc(m.branch)}</span>`:""}</div>
       ${svc?`<div class="svc">${svc}</div>`:""}
       ${full && m.about?`<p style="margin-top:6px">${esc(m.about)}</p>`:""}
       ${links?`<div class="links">${links}</div>`:""}
       ${full && m.reach?`<p class="meta" style="margin-top:6px">Reach out: ${esc(m.reach)}</p>`:""}
-      ${!full?`<p class="locked">Connect as battle buddies to see their full profile.</p>`:""}
+      ${!full?`<p class="locked">Become friends to see their full profile.</p>`:""}
       ${adminBuddyLine(id)}
       ${S.admin && st!=="self"?`<p class="meta bb-admin">🕒 ${esc(lastSeenText(id))}</p>`:""}
       ${actions?`<div class="actions">${actions}</div>`:""}
@@ -1763,7 +1763,7 @@ function memberRow(id, _m, extra){
 let personId=null;
 // ---------- Plain-English explanations for military terms ----------
 const TIPS={
-  battle:["Battle buddy","In the military, your battle buddy is the person you look out for, and who looks out for you. Here, battle buddies are members who've agreed to connect. They can see each other's full profiles."],
+  battle:["Friends","Friends are members who've accepted each other's friend request. They can see each other's full profiles, including contact info."],
   foxhole:["Fox hole","A small trench soldiers share in the field. It stands for trust: the people you'd want beside you when things get hard. Here, it's where members talk openly."],
   salute:["Salute","A sign of respect between service members. Tap it to show respect or support for someone's post."],
   status:["Active duty and Guard / Reserve","Active duty means serving full time in the military right now. Guard and Reserve members serve part time, training regularly, and can be called up to active duty."],
@@ -1811,13 +1811,13 @@ function renderPerson(){
   const empty = full && st!=="self" && !facts.length && !m.about && !links;
   $("#personBody").innerHTML = `<div class="person-card">${av}
     <h2>${mil && full && m.rank ? esc(m.rank)+" " : ""}${esc(m.name||"Member")}${hookMark(id)}${atlasMark(id)}</h2>
-    <div>${st==="buddy"?`<span class="tag bb-tag">Battle buddy</span>`:""}${vBadge(id)}${status?`<span class="tag">${esc(status)}</span>`:""}${mil && m.branch && !full?`<span class="tag">${esc(m.branch)}</span>`:""}</div>
+    <div>${st==="buddy"?`<span class="tag bb-tag">Friend</span>`:""}${vBadge(id)}${status?`<span class="tag">${esc(status)}</span>`:""}${mil && m.branch && !full?`<span class="tag">${esc(m.branch)}</span>`:""}</div>
     ${full && m.about?`<p style="margin-top:14px">${esc(m.about)}</p>`:""}
     ${facts.length?`<dl class="facts">${facts.map(([k,v])=>`<div><dt>${esc(k)}${FACT_TIP[k]?` ${tipBtn(FACT_TIP[k],k)}`:""}</dt><dd>${esc(String(v))}</dd></div>`).join("")}</dl>`:""}
     ${links?`<div class="links" style="margin-top:14px">${links}</div>`:""}
     ${empty?`<p class="hint" style="margin-top:14px">${esc((m.name||"They").split(" ")[0])} hasn't filled in their profile details yet.</p>`:""}
-    ${!full?`<p class="locked" style="margin-top:14px">Connect as battle buddies to see their full profile.</p>`:""}
-    ${st==="self"?`<p style="margin-top:14px"><button class="btn small" data-welcome="profile">Edit my profile</button></p>${cacheHTML()}`:`<div class="actions" style="margin-top:14px">${bbButtons(id)}${tipBtn("battle","battle buddy")}${adminVerifyBtn(id)}${adminHookBtn(id)}${adminAtlasBtn(id)}${S.user?`<button class="btn small ghost" data-block="${esc(id)}">Block</button>`:""}</div>${cacheHTML(id)}`}
+    ${!full?`<p class="locked" style="margin-top:14px">Become friends to see their full profile.</p>`:""}
+    ${st==="self"?`<p style="margin-top:14px"><button class="btn small" data-welcome="profile">Edit my profile</button></p>${cacheHTML()}`:`<div class="actions" style="margin-top:14px">${bbButtons(id)}${tipBtn("battle","friend")}${adminVerifyBtn(id)}${adminHookBtn(id)}${adminAtlasBtn(id)}${S.user?`<button class="btn small ghost" data-block="${esc(id)}">Block</button>`:""}</div>${cacheHTML(id)}`}
   </div>`;
 }
 function openPerson(id){ personId=id; watchOtherCache(id); renderPerson(); showTab("person"); }
@@ -1856,7 +1856,7 @@ function renderMembers(){
     if(S.admin) note.innerHTML += `<p class="hint">Admin view: you see all ${Object.keys(S.members).length} accounts, including people who chose to stay hidden.</p>`;
     document.querySelectorAll("#dirFilter button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.dir===S.dir));
     const incoming = Object.keys(S.members).filter(id=>buddyState(id)==="incoming" && !isBlocked(id));
-    $("#bbRequests").innerHTML = incoming.length ? `<div class="panel"><h3>Battle buddy requests ${tipBtn("battle","battle buddy")}</h3><div class="list" style="border-top:0">${incoming.map(id=>memberRow(id,S.members[id],"")).join("")}</div></div>` : "";
+    $("#bbRequests").innerHTML = incoming.length ? `<div class="panel"><h3>Friend requests ${tipBtn("battle","friend")}</h3><div class="list" style="border-top:0">${incoming.map(id=>memberRow(id,S.members[id],"")).join("")}</div></div>` : "";
     const inDir = id => S.dir==="mil" ? MILITARY.includes(statusOf(S.members[id])) : S.dir==="bb" ? buddyState(id)==="buddy" : true;
     // Search covers what this viewer can see: name, status, branch, plus rank/MOS/unit for buddies.
     const q = ($("#dirSearch").value||"").trim().toLowerCase();
@@ -1869,7 +1869,7 @@ function renderMembers(){
         const extra = S.admin && id!==uid() && paywallOn() ? `<span class="meta">Paid through ${a?fmtDay(activeUntil(a)):"—"}</span><button class="btn small ghost" data-approve="${esc(id)}">Add 1 year</button><button class="btn small ghost" data-setdate="${esc(id)}">Set date</button><button class="btn small danger" data-revoke="${esc(id)}">Remove access</button>` : "";
         return memberRow(id, S.members[id], extra);
       }).join("")
-      : `<p class="empty-note">${q ? `No one matches "${esc(q)}".` : S.dir==="mil" ? "No veterans or service members listed yet." : S.dir==="bb" ? "No battle buddies yet. Send a request from someone's card." : "No one's listed yet. Tap your picture at the top right to fill in your profile."}</p>`;
+      : `<p class="empty-note">${q ? `No one matches "${esc(q)}".` : S.dir==="mil" ? "No veterans or service members listed yet." : S.dir==="bb" ? "No friends yet. Send a friend request from someone's card." : "No one's listed yet. Tap your picture at the top right to fill in your profile."}</p>`;
     if(S.admin && paywallOn()){
       const pend = Object.keys(S.members).filter(id=>id!==uid() && !isActive(S.approvedIds[id]));
       $("#pendingWrap").hidden = false;
@@ -2015,7 +2015,7 @@ function renderStories(){
       <div class="story-head">
         <span${canOpen?` class="tap" data-person="${esc(id)}" aria-hidden="true"`:""}>${avatarHTML({...au,name:auName},"avatar-md")}</span>
         <div style="min-width:0;flex:1">
-          <div class="story-author${canOpen?" tap":""}"${canOpen?` data-person="${esc(id)}" tabindex="0" role="button"`:""}>${esc(auName)}${hookMark(id)}${atlasMark(id)}${id===uid()?" (you)":""}${buddyState(id)==="buddy"?` <span class="tag bb-tag">Battle buddy</span>`:""}</div>
+          <div class="story-author${canOpen?" tap":""}"${canOpen?` data-person="${esc(id)}" tabindex="0" role="button"`:""}>${esc(auName)}${hookMark(id)}${atlasMark(id)}${id===uid()?" (you)":""}${buddyState(id)==="buddy"?` <span class="tag bb-tag">Friend</span>`:""}</div>
           ${auSub?`<div class="meta">${esc(auSub)}</div>`:""}
         </div>
         ${S.user?`<button class="more" data-story-menu="${esc(id)}" aria-expanded="${S.storyMenu===id}" aria-label="Post options">⋯</button>`:""}
@@ -2876,20 +2876,20 @@ document.addEventListener("click", async ev=>{
   }
   if(t.dataset.bbReq){
     const id=t.dataset.bbReq, me=uid(); t.disabled=true;
-    try{ await setDoc(doc(fs,"buddies",pairId(me,id)), {users:[me,id].sort(), from:me, to:id, status:"pending", createdAt:Date.now()}); toast("Battle buddy request sent."); }
+    try{ await setDoc(doc(fs,"buddies",pairId(me,id)), {users:[me,id].sort(), from:me, to:id, status:"pending", createdAt:Date.now()}); toast("Friend request sent."); }
     catch(e){ writeFailed(e); t.disabled=false; }
     return;
   }
   if(t.dataset.bbAcc){
     const id=t.dataset.bbAcc; t.disabled=true;
-    try{ await updateDoc(doc(fs,"buddies",pairId(uid(),id)), {status:"accepted", acceptedAt:Date.now()}); toast("You're battle buddies now."); }
+    try{ await updateDoc(doc(fs,"buddies",pairId(uid(),id)), {status:"accepted", acceptedAt:Date.now()}); toast("You're friends now."); }
     catch(e){ writeFailed(e); t.disabled=false; }
     return;
   }
   if(t.dataset.bbDel){
     const id=t.dataset.bbDel, why=t.dataset.bbWhy;
-    if(why==="remove" && !confirm("Remove this battle buddy? You'll both lose access to each other's full profile.")) return;
-    try{ await deleteDoc(doc(fs,"buddies",pairId(uid(),id))); toast(why==="cancel"?"Request canceled.":why==="decline"?"Request declined.":"Battle buddy removed."); }
+    if(why==="remove" && !confirm("Remove this friend? You'll both lose access to each other's full profile.")) return;
+    try{ await deleteDoc(doc(fs,"buddies",pairId(uid(),id))); toast(why==="cancel"?"Request canceled.":why==="decline"?"Request declined.":"Friend removed."); }
     catch(e){ writeFailed(e); }
     return;
   }
