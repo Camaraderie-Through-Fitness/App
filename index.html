@@ -912,6 +912,7 @@ input[type=text],input[type=url],input[type=number],input[type=date],input[type=
       <div class="mi mi-static"><span class="mi-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span><span class="mi-txt"><b>Night mode</b><small id="themeHint">Follows your phone's setting</small></span>
         <div class="seg" role="radiogroup" aria-label="Night mode"><button role="radio" data-theme-set="auto">Auto</button><button role="radio" data-theme-set="dark">On</button><button role="radio" data-theme-set="light">Off</button></div>
       </div>
+      <button class="mi" id="setPwBtn" hidden><span class="mi-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="mi-txt"><b>Set a password for the iPhone app</b><small>Sign in there with your email</small></span><span class="chev-r" aria-hidden="true"></span></button>
       <button class="mi" id="signOutBtn"><span class="mi-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h4v16h-4"/><path d="M10 8l-4 4 4 4M6 12h10"/></svg></span><span class="mi-txt"><b>Sign out</b></span></button>
     </div>
     <div class="me-foot">
@@ -944,6 +945,18 @@ input[type=text],input[type=url],input[type=number],input[type=date],input[type=
     <button class="btn danger" id="delGo">Delete my account</button>
     <button class="btn ghost" id="delCancel">Keep my account</button>
   </p>
+</dialog>
+
+<dialog id="setPwDlg" aria-labelledby="setPwH">
+  <button class="dlg-close" id="setPwClose" aria-label="Close">×</button>
+  <h3 id="setPwH">Set an app password</h3>
+  <p style="margin-top:8px">You joined with Google. Set a password here, then in the iPhone app sign in with email using:</p>
+  <p class="mono" id="setPwEmail" style="font-size:1rem"></p>
+  <p class="hint">Same account, same profile and RSVPs. Use a different password than your Google one. You can still use Google on the website.</p>
+  <label for="setPw1">New password (at least 8 characters)</label><input id="setPw1" type="password" autocomplete="new-password" minlength="8">
+  <label for="setPw2">Type it again</label><input id="setPw2" type="password" autocomplete="new-password" minlength="8">
+  <div class="err" id="setPwErr" role="alert"></div>
+  <p style="margin-top:14px"><button class="btn" id="setPwGo">Save password</button></p>
 </dialog>
 
 <dialog id="resetDlg" aria-labelledby="resetDlgH">
@@ -1043,7 +1056,7 @@ input[type=text],input[type=url],input[type=number],input[type=date],input[type=
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signInWithRedirect, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, signOut, updateProfile, deleteUser, reauthenticateWithCredential, reauthenticateWithPopup, EmailAuthProvider, sendEmailVerification } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signInWithRedirect, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, signOut, updateProfile, deleteUser, reauthenticateWithCredential, reauthenticateWithPopup, linkWithCredential, EmailAuthProvider, sendEmailVerification } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, collection, doc, onSnapshot, setDoc, addDoc, deleteDoc, getDoc, writeBatch, updateDoc, query, where, collectionGroup } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -2308,6 +2321,7 @@ function openAuth(){
     $("#whoId").textContent = S.user.uid;
     $("#adminNote").hidden = !S.realAdmin;
     $("#viewRow").hidden = !S.realAdmin; syncViewSeg();
+    $("#setPwBtn").hidden = !needsAppPassword();
     $("#blockListBtn").hidden = !S.blocked.size; $("#blockListHint").textContent = `${S.blocked.size} blocked`;
     $("#whoAv").innerHTML = avatarHTML({...(S.members[uid()]||{}), name: myName()}, "me-av");
   }
@@ -2546,6 +2560,41 @@ $("#shareCopy").addEventListener("click", async ()=>{
 $("#profileBack").addEventListener("click", ()=>{ if(!okToLeaveProfile()) return; if(welcoming) markWelcomed(); profileSnap=null; showTab(lastTab); });
 $("#personBack").addEventListener("click", ()=>{ personId=null; showTab(lastTab); });
 $("#signOutBtn").addEventListener("click", async ()=>{ await signOut(auth); closeAuth(); toast("Signed out."); });
+
+// ---------- Set a password (Google-only accounts, so they can use email sign-in in the iPhone app) ----------
+// Only offered while signed in with Google, which proves they own the account. No email link needed.
+const setPwDlg=$("#setPwDlg");
+function needsAppPassword(){ const u=S.user; if(!u || !u.email) return false; const ps=(u.providerData||[]).map(p=>p.providerId); return ps.includes("google.com") && !ps.includes("password"); }
+$("#setPwBtn").addEventListener("click", ()=>{
+  closeAuth();
+  $("#setPwEmail").textContent=S.user.email; $("#setPw1").value=""; $("#setPw2").value=""; $("#setPwErr").textContent="";
+  if(typeof setPwDlg.showModal==="function") setPwDlg.showModal(); else setPwDlg.setAttribute("open","");
+});
+$("#setPwClose").addEventListener("click", ()=>setPwDlg.close());
+$("#setPwGo").addEventListener("click", async ()=>{
+  const err=$("#setPwErr"), btn=$("#setPwGo"), pw=$("#setPw1").value, u=S.user;
+  if(pw.length<8){ err.textContent="Use at least 8 characters."; return; }
+  if(pw!==$("#setPw2").value){ err.textContent="The two passwords don't match."; return; }
+  btn.disabled=true; err.textContent="";
+  const cred=()=>EmailAuthProvider.credential(u.email, pw);
+  try{
+    try{ await linkWithCredential(u, cred()); }
+    catch(e){
+      if(e.code!=="auth/requires-recent-login") throw e;
+      err.textContent="Confirm it's you with Google…";
+      await reauthenticateWithPopup(u, new GoogleAuthProvider());
+      await linkWithCredential(u, cred());
+    }
+    setPwDlg.close(); toast("Password set. In the iPhone app, sign in with your email and this password.");
+  }catch(e){
+    console.error(e);
+    err.textContent = e.code==="auth/weak-password" ? "Pick a stronger password."
+      : e.code==="auth/provider-already-linked" ? "This account already has a password. Use Forgot password? on the sign-in screen to change it."
+      : (e.code==="auth/popup-closed-by-user"||e.code==="auth/cancelled-popup-request") ? "Google confirmation was closed. Try again."
+      : "Couldn't set the password (" + (e.code||e.message) + "). Try again or contact CTF.";
+  }
+  btn.disabled=false;
+});
 
 // ---------- Delete account ----------
 const delDlg=$("#delDlg");
