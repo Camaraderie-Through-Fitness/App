@@ -1,0 +1,119 @@
+<!-- CTF Events page, app-first. One Squarespace Code Block. -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap');
+.ctfh{--ink:#1E2419;--green:#3E4A2E;--deep:#1E2419;--brass:#A87A22;--gold:#E3B95E;--bg:#F2F3EE;--muted:#5D6555;--line:#D6D9CE;
+  font-family:"Source Sans 3","Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);line-height:1.5;font-size:18px;text-align:left}
+.ctfh *{box-sizing:border-box}
+.ctfh h1,.ctfh h2,.ctfh h3{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:700;letter-spacing:.01em;line-height:1.05;margin:0;text-transform:none}
+.ctfh p{margin:0}
+.ctfh h2,.ctfh h3,.ctfh .step b{color:var(--ink)}
+.ctfh a{text-decoration:none}
+.ctfh .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.ctfh .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:12px;font-weight:700;font-size:1.05rem;letter-spacing:.01em;transition:transform .15s,filter .15s}
+.ctfh .btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.ctfh .btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.ctfh .btn-brass{background:var(--brass);color:#fff!important}
+.ctfh .btn-line{border:2px solid rgba(255,255,255,.55);color:#fff!important}
+.ctfh .btn-dark{background:var(--deep);color:#fff!important}
+/* hero */
+.ctfh .hero{background:var(--deep);color:#fff;border-radius:22px;padding:64px 0 56px;overflow:hidden;position:relative}
+.ctfh .hero:after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(227,185,94,.18),transparent 65%)}
+.ctfh .eyebrow{font-size:.85rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.ctfh .hero h1{font-size:clamp(2.6rem,6vw,4.4rem);max-width:15ch;color:#fff}
+.ctfh .hero .lede{font-size:1.2rem;color:#D5DACB;max-width:40em;margin-top:18px}
+.ctfh .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.ctfh .fine{margin-top:16px;font-size:.95rem;color:#AEB6A2}
+/* app tabs */
+.ctfh .sec{padding:64px 0 8px}
+.ctfh .sec h2{font-size:clamp(2rem,4vw,2.8rem)}
+.ctfh .sec .sub{color:var(--muted);margin-top:8px;max-width:42em}
+.ctfh .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+.ctfh .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 1px 2px rgba(30,36,25,.08),0 8px 20px -10px rgba(30,36,25,.25)}
+.ctfh .card .ico{width:44px;height:44px;border-radius:12px;background:var(--bg);display:grid;place-items:center;color:var(--green);margin-bottom:12px}
+.ctfh .card h3{font-size:1.6rem}
+.ctfh .card p{color:var(--muted);margin-top:6px;font-size:1rem}
+.ctfh .center{margin-top:26px}
+/* steps */
+.ctfh .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px;counter-reset:s}
+.ctfh .step{border-top:3px solid var(--brass);padding-top:14px}
+.ctfh .step b{display:block;font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-size:1.5rem;line-height:1.1}
+.ctfh .step b:before{counter-increment:s;content:counter(s) ". ";color:var(--brass)}
+.ctfh .step p{color:var(--muted);margin-top:6px;font-size:1rem}
+/* bands */
+.ctfh .band{margin-top:64px;border-radius:22px;padding:40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.ctfh .band h2{font-size:clamp(1.9rem,3.6vw,2.6rem)}
+.ctfh .band p{margin-top:8px;max-width:38em}
+.ctfh .band-gold{background:#F3E6C8}
+.ctfh .band-gold p{color:#5a4a26}
+.ctfh .vid{margin-top:64px}
+.ctfh .vid h2{font-size:clamp(1.9rem,3.6vw,2.6rem)}
+.ctfh .vid .sub{color:var(--muted);margin-top:8px}
+.ctfh .vid video{display:block;width:100%;aspect-ratio:16/9;margin-top:18px;border-radius:18px;background:#000;box-shadow:0 1px 2px rgba(30,36,25,.08),0 12px 30px -12px rgba(30,36,25,.45)}
+.ctfh .ig{margin-bottom:8px}
+.ctfh .sub a{color:#86601A;font-weight:700;text-decoration:underline}
+@media (max-width:900px){.ctfh .grid{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){
+  .ctfh{font-size:17px}
+  .ctfh .hero{padding:44px 0 40px;border-radius:18px}
+  .ctfh .grid,.ctfh .steps{grid-template-columns:1fr}
+  .ctfh .ctas .btn{width:100%}
+  .ctfh .band{padding:28px 22px}
+  .ctfh .band .btn{width:100%}
+}
+.ctfh .ev{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.ctfh .evc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 1px 2px rgba(30,36,25,.08),0 8px 20px -10px rgba(30,36,25,.25);display:flex;flex-direction:column}
+.ctfh .when{display:inline-block;align-self:flex-start;background:#F3E6C8;color:#5a4a26;font-weight:700;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:5px 12px;margin-bottom:14px}
+.ctfh .evc h3{font-size:1.7rem}
+.ctfh .evc .where{color:var(--ink);font-weight:600;margin-top:4px;font-size:1rem}
+.ctfh .evc p.d{color:var(--muted);margin-top:10px;font-size:1rem}
+.ctfh .note{color:var(--muted);margin-top:16px;font-size:.95rem}
+@media (max-width:900px){.ctfh .ev{grid-template-columns:1fr}}
+</style>
+<div class="ctfh">
+  <section class="hero"><div class="wrap">
+    <p class="eyebrow">Events · Gainesville, FL</p>
+    <h1>Train with us.</h1>
+    <p class="lede">Every workout is open to veterans, service members, and supporters, at any fitness level. RSVP in the CTF app so we know you're coming, and you'll get a reminder before it starts.</p>
+    <div class="ctas">
+      <a class="btn btn-brass" href="https://app.camaraderietf.org">See dates and RSVP in the app</a>
+    </div>
+    <p class="fine">Creating an account is free. Dates and times can change, and the app always has the latest.</p>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <h2>Every month</h2>
+    <p class="sub">Three regular workouts, all on Thursdays.</p>
+    <div class="ev">
+      <div class="evc">
+        <span class="when">1st Thursday · 1:00 PM</span>
+        <h3>HYROX Training</h3>
+        <p class="where">With Gainesville Health &amp; Fitness</p>
+        <p class="d">HYROX-style training run with GHF. Come ready to work.</p>
+      </div>
+      <div class="evc">
+        <span class="when">2nd Thursday</span>
+        <h3>Boxing at Diaz</h3>
+        <p class="where">Diaz Boxing Club</p>
+        <p class="d">Boxing fundamentals. Cardio-intensive. Check the app for the time.</p>
+      </div>
+      <div class="evc">
+        <span class="when">3rd Thursday · 7:00 AM</span>
+        <h3>CTF @ GHF</h3>
+        <p class="where">Gainesville Health &amp; Fitness</p>
+        <p class="d">A 45-minute HIIT workout led by a personal trainer, then a 15-minute "Zonk" social with coffee.</p>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <h2>Special events</h2>
+    <p class="sub">Anniversary celebrations, game-day tailgates, family workouts, and more. They're announced in the app first, so turn on reminders and you won't miss them.</p>
+  </div></section>
+
+  <div class="wrap">
+    <div class="band band-gold">
+      <div><h2>Never miss a workout</h2><p>Make a free account, RSVP in one tap, and get a reminder before every event you sign up for.</p></div>
+      <a class="btn btn-dark" href="https://app.camaraderietf.org">Open the app</a>
+    </div>
+  </div>
+</div>
