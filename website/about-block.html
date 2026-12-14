@@ -1,0 +1,157 @@
+<!-- CTF About page, app-first. One Squarespace Code Block. -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap');
+.ctfh{--ink:#1E2419;--green:#3E4A2E;--deep:#1E2419;--brass:#A87A22;--gold:#E3B95E;--bg:#F2F3EE;--muted:#5D6555;--line:#D6D9CE;
+  font-family:"Source Sans 3","Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);line-height:1.5;font-size:18px;text-align:left}
+.ctfh *{box-sizing:border-box}
+.ctfh h1,.ctfh h2,.ctfh h3{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:700;letter-spacing:.01em;line-height:1.05;margin:0;text-transform:none}
+.ctfh p{margin:0}
+.ctfh h2,.ctfh h3,.ctfh .step b{color:var(--ink)}
+.ctfh a{text-decoration:none}
+.ctfh .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.ctfh .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:12px;font-weight:700;font-size:1.05rem;letter-spacing:.01em;transition:transform .15s,filter .15s}
+.ctfh .btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.ctfh .btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.ctfh .btn-brass{background:var(--brass);color:#fff!important}
+.ctfh .btn-line{border:2px solid rgba(255,255,255,.55);color:#fff!important}
+.ctfh .btn-dark{background:var(--deep);color:#fff!important}
+/* hero */
+.ctfh .hero{background:var(--deep);color:#fff;border-radius:22px;padding:64px 0 56px;overflow:hidden;position:relative}
+.ctfh .hero:after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(227,185,94,.18),transparent 65%)}
+.ctfh .eyebrow{font-size:.85rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.ctfh .hero h1{font-size:clamp(2.6rem,6vw,4.4rem);max-width:15ch;color:#fff}
+.ctfh .hero .lede{font-size:1.2rem;color:#D5DACB;max-width:40em;margin-top:18px}
+.ctfh .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.ctfh .fine{margin-top:16px;font-size:.95rem;color:#AEB6A2}
+/* app tabs */
+.ctfh .sec{padding:64px 0 8px}
+.ctfh .sec h2{font-size:clamp(2rem,4vw,2.8rem)}
+.ctfh .sec .sub{color:var(--muted);margin-top:8px;max-width:42em}
+.ctfh .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+.ctfh .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 1px 2px rgba(30,36,25,.08),0 8px 20px -10px rgba(30,36,25,.25)}
+.ctfh .card .ico{width:44px;height:44px;border-radius:12px;background:var(--bg);display:grid;place-items:center;color:var(--green);margin-bottom:12px}
+.ctfh .card h3{font-size:1.6rem}
+.ctfh .card p{color:var(--muted);margin-top:6px;font-size:1rem}
+.ctfh .center{margin-top:26px}
+/* steps */
+.ctfh .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px;counter-reset:s}
+.ctfh .step{border-top:3px solid var(--brass);padding-top:14px}
+.ctfh .step b{display:block;font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-size:1.5rem;line-height:1.1}
+.ctfh .step b:before{counter-increment:s;content:counter(s) ". ";color:var(--brass)}
+.ctfh .step p{color:var(--muted);margin-top:6px;font-size:1rem}
+/* bands */
+.ctfh .band{margin-top:64px;border-radius:22px;padding:40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.ctfh .band h2{font-size:clamp(1.9rem,3.6vw,2.6rem)}
+.ctfh .band p{margin-top:8px;max-width:38em}
+.ctfh .band-gold{background:#F3E6C8}
+.ctfh .band-gold p{color:#5a4a26}
+.ctfh .vid{margin-top:64px}
+.ctfh .vid h2{font-size:clamp(1.9rem,3.6vw,2.6rem)}
+.ctfh .vid .sub{color:var(--muted);margin-top:8px}
+.ctfh .vid video{display:block;width:100%;aspect-ratio:16/9;margin-top:18px;border-radius:18px;background:#000;box-shadow:0 1px 2px rgba(30,36,25,.08),0 12px 30px -12px rgba(30,36,25,.45)}
+.ctfh .ig{margin-bottom:8px}
+.ctfh .sub a{color:#86601A;font-weight:700;text-decoration:underline}
+@media (max-width:900px){.ctfh .grid{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){
+  .ctfh{font-size:17px}
+  .ctfh .hero{padding:44px 0 40px;border-radius:18px}
+  .ctfh .grid,.ctfh .steps{grid-template-columns:1fr}
+  .ctfh .ctas .btn{width:100%}
+  .ctfh .band{padding:28px 22px}
+  .ctfh .band .btn{width:100%}
+}
+.ctfh .ev{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.ctfh .evc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 1px 2px rgba(30,36,25,.08),0 8px 20px -10px rgba(30,36,25,.25);display:flex;flex-direction:column}
+.ctfh .when{display:inline-block;align-self:flex-start;background:#F3E6C8;color:#5a4a26;font-weight:700;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:5px 12px;margin-bottom:14px}
+.ctfh .evc h3{font-size:1.7rem}
+.ctfh .evc .where{color:var(--ink);font-weight:600;margin-top:4px;font-size:1rem}
+.ctfh .evc p.d{color:var(--muted);margin-top:10px;font-size:1rem}
+.ctfh .addr{display:inline-flex;align-items:flex-start;gap:6px;margin-top:6px;color:#86601A!important;font-weight:600;font-size:.95rem;text-decoration:underline;text-underline-offset:2px}
+.ctfh .addr svg{flex:none;margin-top:4px}
+.ctfh .note{color:var(--muted);margin-top:16px;font-size:.95rem}
+.ctfh .hero.split .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+.ctfh .hero-img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:16px;display:block;box-shadow:0 10px 30px -10px rgba(0,0,0,.6)}
+.ctfh .gal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+.ctfh .gal img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px;display:block}
+.ctfh .gal3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+.ctfh .gal3 figure{margin:0}
+.ctfh .gal3 img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block}
+.ctfh .gal3 figcaption{font-size:.95rem;color:var(--muted);margin-top:8px;font-weight:600}
+@media (max-width:900px){.ctfh .ev{grid-template-columns:1fr}.ctfh .hero.split .wrap{grid-template-columns:1fr}.ctfh .gal{grid-template-columns:1fr 1fr}.ctfh .gal3{grid-template-columns:1fr}}
+.ctfh .pill{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:26px}
+.ctfh .pill .evc h3{font-size:1.6rem}
+.ctfh .pill .evc p{color:var(--muted);margin-top:8px;font-size:1rem}
+.ctfh .mv{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.ctfh .mv div{border-top:3px solid var(--brass);padding-top:14px}
+.ctfh .mv b{display:block;font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-size:1.5rem;color:var(--ink)}
+.ctfh .mv p{color:var(--muted);margin-top:6px;font-size:1.05rem}
+.ctfh .founder{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;align-items:center;margin-top:26px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px}
+.ctfh .founder img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px;display:block}
+.ctfh .founder p{color:var(--muted);margin-top:10px}
+.ctfh .partners{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.ctfh .partners span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:600;font-size:1rem}
+@media (max-width:900px){.ctfh .pill,.ctfh .mv,.ctfh .founder{grid-template-columns:1fr}}
+</style>
+<div class="ctfh">
+  <section class="hero split"><div class="wrap">
+    <div>
+    <p class="eyebrow">About CTF · Gainesville, FL</p>
+    <h1>No veteran should have to do it alone.</h1>
+    <p class="lede">Camaraderie Through Fitness is an all-volunteer 501(c)(3) founded in 2025. We use group workouts to bring veterans together, then help them stay connected to each other and to the people who can help.</p>
+    <div class="ctas">
+      <a class="btn btn-brass" href="https://app.camaraderietf.org">Join the CTF community</a>
+      <a class="btn btn-line" href="/events">See when we meet</a>
+    </div>
+    </div>
+    <img class="hero-img" src="https://app.camaraderietf.org/media/events/tailgate.jpg" alt="The CTF community gathered under the CTF banner" loading="eager">
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <h2>What we do</h2>
+    <p class="sub">Fitness gets us in the same room. The connections are what last.</p>
+    <div class="pill">
+      <div class="evc"><h3>Train together</h3><p>Free monthly workouts at Gainesville Health &amp; Fitness and Diaz Boxing Club, plus HYROX training and trail rucks. Every fitness level is welcome.</p></div>
+      <div class="evc"><h3>Stay connected</h3><p>The CTF app keeps the group together between workouts: events, friends, and stories from fellow vets in the Fox Hole.</p></div>
+      <div class="evc"><h3>Get connected to help</h3><p>When life gets heavy, we point you to people who can help: counseling and care, pro-veteran nonprofits, and businesses that back veterans.</p></div>
+      <div class="evc"><h3>Help getting started</h3><p>Veterans who come out to a CTF workout can get help with the starting fee at a partner gym, as donations allow.</p></div>
+    </div>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <h2>Mission and vision</h2>
+    <div class="mv">
+      <div><b>Mission</b><p>Help veterans rebuild connection, find purpose, and reignite their drive through fitness and a community that shows up for each other.</p></div>
+      <div><b>Vision</b><p>Grow CTF beyond Gainesville so every veteran has a group to train with and a clear path to the help they need.</p></div>
+    </div>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <h2>Why fitness</h2>
+    <p class="sub">Regular exercise and time with people who get it are linked to lower stress, depression, and PTSD symptoms. For a lot of us, a workout was also the easiest way back into a routine and a team after the military.</p>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <h2>Our founder</h2>
+    <div class="founder">
+      <img src="https://app.camaraderietf.org/media/ctf-story-poster.jpg" alt="Donte Jones, founder of CTF" loading="lazy">
+      <div>
+        <h3 style="font-size:1.9rem">Donte Jones</h3>
+        <p>Donte served in the Army from 2012 to 2015 with the 3rd Ranger Battalion, deploying to Afghanistan twice. Getting back into training after the Army helped him rebuild, mentally, emotionally, and spiritually. He started CTF in 2025 so other veterans wouldn't have to figure that out alone.</p>
+        <p><a class="addr" href="/">Watch his story on the homepage</a></p>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <h2>Who we work with</h2>
+    <p class="sub">CTF runs on partners who believe in veterans.</p>
+    <div class="partners"><span>Gainesville Health &amp; Fitness</span><span>Diaz Boxing Club</span><span>Black Rifle Coffee Company</span><span>Dutch Bros</span><span>Big Fish Realty</span></div>
+  </div></section>
+
+  <div class="wrap">
+    <div class="band band-gold">
+      <div><h2>Be part of it</h2><p>Come to a workout, join the app, or back the mission. Donations are tax-deductible. CTF is a 501(c)(3).</p></div>
+      <div class="ctas" style="margin-top:0"><a class="btn btn-dark" href="https://app.camaraderietf.org">Join</a><a class="btn btn-dark" href="/donate">Donate</a></div>
+    </div>
+  </div>
+</div>
