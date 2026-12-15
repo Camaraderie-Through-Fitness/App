@@ -97,7 +97,16 @@
 .ctfh .crisis{margin-top:22px;background:#F3E6C8;border-radius:14px;padding:16px 20px;color:#5a4a26;font-size:1rem}
 .ctfh .crisis b{color:var(--ink)}
 .ctfh .crisis a{color:#86601A!important;font-weight:700;text-decoration:underline}
-.ctfh .formhead{margin-top:56px}
+/* Contact form block (Squarespace) styled to match the app. Only applies on pages with this block. */
+.page-section:has(.ctfh) .content-wrapper{padding-bottom:0!important}
+.page-section:has(.sqs-block-form) .content-wrapper{padding-top:8px!important}
+.sqs-block-form,.sqs-block-form *{font-family:"Source Sans 3","Segoe UI",Roboto,Helvetica,Arial,sans-serif!important}
+.sqs-block-form legend,.sqs-block-form .title,.sqs-block-form label{color:#1E2419!important;font-weight:600!important;letter-spacing:0!important;font-size:1rem!important}
+.sqs-block-form .caption,.sqs-block-form .required,.sqs-block-form .description{color:#5D6555!important;font-weight:400!important}
+.sqs-block-form input,.sqs-block-form textarea,.sqs-block-form select{border:1px solid #D6D9CE!important;border-radius:12px!important;background:#fff!important;color:#1E2419!important;font-size:17px!important}
+.sqs-block-form input:focus,.sqs-block-form textarea:focus{outline:3px solid #E3B95E!important;outline-offset:1px}
+.sqs-block-form .form-submit-button{background:#A87A22!important;color:#fff!important;border:0!important;border-radius:12px!important;font-weight:700!important;text-transform:none!important;letter-spacing:.01em!important;font-size:1.05rem!important;min-height:52px;padding:0 30px!important}
+.ctfh .formhead{margin-top:48px}
 @media (max-width:900px){.ctfh .cards3{grid-template-columns:1fr}}
 </style>
 <div class="ctfh">
