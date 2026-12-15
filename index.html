@@ -286,6 +286,10 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 .or::before,.or::after{content:"";flex:1;border-top:1px solid var(--line)}
 .err{color:var(--alert);font-size:.93rem;margin-top:10px;min-height:1.2em}
 .mono{font-family:ui-monospace,Menlo,monospace;font-size:.85rem;word-break:break-all;background:var(--bg);padding:8px;border-radius:8px}
+#giveDlg{max-width:560px;padding:14px 14px 10px}
+#giveDlg .give-frame{height:min(720px,calc(100dvh - 150px));margin-top:10px;border-radius:12px;overflow:hidden;background:#fff}
+#giveDlg iframe{display:block;width:100%;height:100%;border:0}
+#giveDlg .give-alt{text-align:center;margin:10px 0 0;font-size:.9rem}
 .dlg-close{float:right;background:none;border:0;font-size:1.6rem;line-height:1;cursor:pointer;color:var(--muted)}
 input[type=email],input[type=password]{width:100%;min-height:44px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}
 
@@ -607,7 +611,7 @@ input[type=text],input[type=url],input[type=number],input[type=date],input[type=
   <header class="top">
     <img class="mark" src="logo.png" alt="" width="48" height="48">
     <div><div class="name">Camaraderie Through Fitness</div><div class="sub">Veterans community</div></div>
-    <a class="donate-pill donate-link" href="https://www.zeffy.com/en-US/donation-form/back-the-mission" target="_blank" rel="noopener">Donate<span class="sr-only"> (opens in your browser)</span></a>
+    <a class="donate-pill donate-link" href="https://www.zeffy.com/en-US/donation-form/back-the-mission" target="_blank" rel="noopener">Donate<span class="sr-only"> (opens the donation form)</span></a>
     <span class="acct-wrap"><button class="acct" id="acctBtn" aria-label="Your profile and settings">Sign in</button><span class="badge" id="adminBadge" hidden></span></span>
   </header>
   <div class="view-note" id="viewNote" hidden><span>Viewing the app as a member. Admin tools are hidden.</span><button class="btn small" data-view-set="admin">Back to admin view</button></div>
@@ -624,7 +628,7 @@ input[type=text],input[type=url],input[type=number],input[type=date],input[type=
     <div id="homeHero"></div>
     <h1 class="home-title" id="homeTitle"></h1>
     <p class="home-mission" id="homeMission"></p>
-    <div class="two-btns"><button class="btn" data-go="events">See events</button><a class="btn brass donate-link" href="https://www.zeffy.com/en-US/donation-form/back-the-mission" target="_blank" rel="noopener">Donate<span class="sr-only"> (opens in your browser)</span></a></div>
+    <div class="two-btns"><button class="btn" data-go="events">See events</button><a class="btn brass donate-link" href="https://www.zeffy.com/en-US/donation-form/back-the-mission" target="_blank" rel="noopener">Donate<span class="sr-only"> (opens the donation form)</span></a></div>
     <div class="stats" id="homeStats" hidden></div>
     <div id="homeNext"></div>
     <div id="homeStory"></div>
@@ -1036,6 +1040,13 @@ input[type=text],input[type=url],input[type=number],input[type=date],input[type=
   <p><a href="privacy.html" target="_blank" rel="noopener"><b>Read the privacy policy and rules</b></a></p>
   <div class="err" id="consentErr" role="alert"></div>
   <p style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="consentOk">I agree</button><button class="btn ghost" id="consentOut">Sign out</button></p>
+</dialog>
+
+<dialog id="giveDlg" aria-labelledby="giveDlgH">
+  <button class="dlg-close" id="giveClose" aria-label="Close">×</button>
+  <h3 id="giveDlgH">Donate to CTF</h3>
+  <div class="give-frame"><iframe id="giveFrame" title="Donation form powered by Zeffy" allowpaymentrequest allowtransparency="true"></iframe></div>
+  <p class="hint give-alt"><a id="giveOut" href="#" target="_blank" rel="noopener">Having trouble? Open the form in a new tab</a></p>
 </dialog>
 
 <dialog id="receiptDlg" aria-labelledby="receiptHead">
@@ -2296,12 +2307,24 @@ function renderSupport(){
   fill("#bizList","#dBiz","#cBiz",biz,"Nothing here yet. Add one below.");
 }
 
+// Zeffy donation form: on the web it opens as a pop-up inside the app.
+// In the App Store / Play Store app it always opens in the phone's browser (Apple 3.2.2).
+function zeffyEmbed(u){ const m=/^https:\/\/www\.zeffy\.com\/(?:[a-z]{2}-[A-Z]{2}\/)?(?:embed\/)?donation-form\/([\w-]+)/.exec(u||""); return m ? `https://www.zeffy.com/embed/donation-form/${m[1]}` : ""; }
+function openGive(e){
+  const a=e.target.closest("a"); if(!a) return;
+  const em=zeffyEmbed(a.href); if(IS_NATIVE || !em || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault();
+  const f=$("#giveFrame"); if(f.getAttribute("src")!==em) f.src=em;
+  $("#giveOut").href=a.href; $("#giveDlg").showModal();
+}
+document.addEventListener("click", e=>{ if(e.target.closest("#gateDonate, a.donate-link, #giveAction a")) openGive(e); });
+$("#giveClose").addEventListener("click", ()=>$("#giveDlg").close());
 const DEFAULT_DONATE_URL = "https://www.zeffy.com/en-US/donation-form/back-the-mission";
 function renderGive(){
   const url = safeUrl(S.config.donateUrl) || DEFAULT_DONATE_URL;
   $("#giveAction").innerHTML = url ? `<a class="btn brass" href="${esc(url)}" target="_blank" rel="noopener">Donate to CTF</a>`
     : `<span class="hint">Online giving opens soon.</span>`;
-  $("#giveWhere").textContent = "Opens CTF's secure Zeffy giving page in your browser.";
+  $("#giveWhere").textContent = IS_NATIVE ? "Opens CTF's secure Zeffy giving page in your browser." : "Secure giving through Zeffy.";
   $("#gateDonate").href = url;
   document.querySelectorAll("a.donate-link").forEach(a=>{ a.href = url; });
   const ph=homePhoto();
