@@ -48,3 +48,6 @@
 
 /* Links in Squarespace text blocks */
 .sqs-html-content a{color:#86601A!important;text-decoration-color:#A87A22!important}
+
+/* Page background matches the white sections (no blush edge on overscroll) */
+body{background-color:#fff!important}
