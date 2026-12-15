@@ -1,0 +1,50 @@
+/* ===== CTF brand layer: makes Squarespace's own parts (header, menus, buttons, forms, text blocks) match the CTF app ===== */
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap');
+
+/* Header: nav links */
+.header-nav-item a,
+.header-nav-folder-title{
+  font-family:"Source Sans 3","Segoe UI",Roboto,Arial,sans-serif!important;
+  font-weight:600!important;font-size:17px!important;letter-spacing:.01em!important;
+  color:#1E2419!important;text-transform:none!important;
+}
+.header-nav-item a:hover{color:#86601A!important}
+.header-nav-item--active a{
+  background-image:none!important;text-decoration:underline!important;
+  text-decoration-color:#A87A22!important;text-decoration-thickness:2px!important;text-underline-offset:7px!important;
+}
+
+/* Header + mobile menu: call-to-action button */
+.header .btn,
+.header-menu .btn{
+  background:#A87A22!important;border:0!important;color:#fff!important;
+  font-family:"Source Sans 3","Segoe UI",Roboto,Arial,sans-serif!important;
+  font-weight:700!important;font-size:16px!important;letter-spacing:.01em!important;text-transform:none!important;
+  border-radius:12px!important;padding:14px 24px!important;
+}
+.header .btn:hover,.header-menu .btn:hover{filter:brightness(1.06)}
+
+/* Mobile menu */
+.header-menu-nav-item a{
+  font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif!important;
+  font-weight:700!important;font-size:30px!important;letter-spacing:.01em!important;color:#1E2419!important;
+}
+.header-burger-btn .top-bun,.header-burger-btn .patty,.header-burger-btn .bottom-bun{background-color:#1E2419!important}
+
+/* Text blocks anywhere on the site */
+.sqs-html-content h1,.sqs-html-content h2,.sqs-html-content h3,.sqs-html-content h4{
+  font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif!important;
+  font-weight:700!important;text-transform:none!important;letter-spacing:.01em!important;
+}
+.sqs-html-content p,.sqs-html-content li{font-family:"Source Sans 3","Segoe UI",Roboto,Arial,sans-serif!important}
+
+/* Buttons from Squarespace blocks (forms, donation, button blocks) */
+.sqs-block-button-element,
+.sqs-button-element--primary:not(.header .btn){
+  background:#A87A22!important;border-color:#A87A22!important;color:#fff!important;
+  font-family:"Source Sans 3","Segoe UI",Roboto,Arial,sans-serif!important;
+  font-weight:700!important;text-transform:none!important;letter-spacing:.01em!important;border-radius:12px!important;
+}
+
+/* Links in Squarespace text blocks */
+.sqs-html-content a{color:#86601A!important;text-decoration-color:#A87A22!important}
