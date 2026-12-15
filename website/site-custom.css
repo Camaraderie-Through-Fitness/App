@@ -51,3 +51,7 @@
 
 /* Page background matches the white sections (no blush edge on overscroll) */
 body{background-color:#fff!important}
+
+/* Keep the header and phone menu above page content */
+#header{z-index:9999!important}
+.header-menu-bg{background-color:#fff!important}
