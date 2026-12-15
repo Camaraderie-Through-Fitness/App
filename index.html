@@ -597,7 +597,7 @@ input[type=text],input[type=url],input[type=number],input[type=date],input[type=
       <div class="err" id="authErr" role="alert"></div>
     </div>
     <p class="gate-free">Creating an account is free. Workouts, RSVPs, and support resources cost nothing.</p>
-    <p class="gate-give">Here to support veterans? <a id="gateDonate" href="https://www.camaraderietf.org/donate" target="_blank" rel="noopener">Donate to CTF</a><span class="gate-note">CTF is the fundraiser, not Apple or Google.</span></p>
+    <p class="gate-give">Here to support veterans? <a id="gateDonate" href="https://www.zeffy.com/en-US/donation-form/back-the-mission" target="_blank" rel="noopener">Donate to CTF</a><span class="gate-note">CTF is the fundraiser, not Apple or Google.</span></p>
     <p class="gate-crisis">In crisis right now? Call <a href="tel:988">988</a> and press 1, or text <a href="sms:838255">838255</a>.</p>
     <p class="gate-legal"><a href="privacy.html">Privacy policy &amp; community rules</a> · <a href="accessibility.html">Accessibility</a></p>
   </div>
@@ -607,7 +607,7 @@ input[type=text],input[type=url],input[type=number],input[type=date],input[type=
   <header class="top">
     <img class="mark" src="logo.png" alt="" width="48" height="48">
     <div><div class="name">Camaraderie Through Fitness</div><div class="sub">Veterans community</div></div>
-    <a class="donate-pill donate-link" href="https://www.camaraderietf.org/donate" target="_blank" rel="noopener">Donate<span class="sr-only"> (opens camaraderietf.org)</span></a>
+    <a class="donate-pill donate-link" href="https://www.zeffy.com/en-US/donation-form/back-the-mission" target="_blank" rel="noopener">Donate<span class="sr-only"> (opens in your browser)</span></a>
     <span class="acct-wrap"><button class="acct" id="acctBtn" aria-label="Your profile and settings">Sign in</button><span class="badge" id="adminBadge" hidden></span></span>
   </header>
   <div class="view-note" id="viewNote" hidden><span>Viewing the app as a member. Admin tools are hidden.</span><button class="btn small" data-view-set="admin">Back to admin view</button></div>
@@ -624,7 +624,7 @@ input[type=text],input[type=url],input[type=number],input[type=date],input[type=
     <div id="homeHero"></div>
     <h1 class="home-title" id="homeTitle"></h1>
     <p class="home-mission" id="homeMission"></p>
-    <div class="two-btns"><button class="btn" data-go="events">See events</button><a class="btn brass donate-link" href="https://www.camaraderietf.org/donate" target="_blank" rel="noopener">Donate<span class="sr-only"> (opens camaraderietf.org)</span></a></div>
+    <div class="two-btns"><button class="btn" data-go="events">See events</button><a class="btn brass donate-link" href="https://www.zeffy.com/en-US/donation-form/back-the-mission" target="_blank" rel="noopener">Donate<span class="sr-only"> (opens in your browser)</span></a></div>
     <div class="stats" id="homeStats" hidden></div>
     <div id="homeNext"></div>
     <div id="homeStory"></div>
@@ -873,8 +873,8 @@ input[type=text],input[type=url],input[type=number],input[type=date],input[type=
     <div class="panel admin" id="giveAdmin" hidden>
       <h3>Giving links</h3>
       <p class="hint">Paste the link from your donation platform (Zeffy, Givebutter, Donorbox).</p>
-      <label for="gUrl">Link</label><input id="gUrl" type="url" placeholder="https://www.camaraderietf.org/donate">
-      <p class="hint">Leave blank to use the donate page on camaraderietf.org. For the App Store version, Apple requires donations to go through a page on CTF's own website, so put the Zeffy form on camaraderietf.org instead of pasting a Zeffy link here.</p>
+      <label for="gUrl">Link</label><input id="gUrl" type="url" placeholder="https://www.zeffy.com/en-US/donation-form/back-the-mission">
+      <p class="hint">Leave blank to use CTF's Zeffy form ("Back the Mission"). Donation links open in the phone's browser, which Apple requires for the App Store version.</p>
       <label for="gMember">Membership payment link ($22/year)</label><input id="gMember" type="url" placeholder="https://">
       <p class="hint">Can be the same platform. Set it up as a $22 membership or ticket.</p>
       <p style="margin-top:14px"><button class="btn" id="gSave">Save links</button></p>
@@ -2296,13 +2296,12 @@ function renderSupport(){
   fill("#bizList","#dBiz","#cBiz",biz,"Nothing here yet. Add one below.");
 }
 
-const DEFAULT_DONATE_URL = "https://www.camaraderietf.org/donate";
+const DEFAULT_DONATE_URL = "https://www.zeffy.com/en-US/donation-form/back-the-mission";
 function renderGive(){
   const url = safeUrl(S.config.donateUrl) || DEFAULT_DONATE_URL;
-  // Donations still go to the website until the Zeffy form is set up.
   $("#giveAction").innerHTML = url ? `<a class="btn brass" href="${esc(url)}" target="_blank" rel="noopener">Donate to CTF</a>`
     : `<span class="hint">Online giving opens soon.</span>`;
-  $("#giveWhere").textContent = url===DEFAULT_DONATE_URL ? "Opens the donate page on camaraderietf.org." : "Opens CTF's secure giving page.";
+  $("#giveWhere").textContent = "Opens CTF's secure Zeffy giving page in your browser.";
   $("#gateDonate").href = url;
   document.querySelectorAll("a.donate-link").forEach(a=>{ a.href = url; });
   const ph=homePhoto();
