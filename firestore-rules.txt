@@ -1,5 +1,5 @@
 rules_version = '2';
-// CTF community app — Firestore rules. Last updated December 10, 2026.
+// CTF community app — Firestore rules. Last updated December 16, 2026.
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -256,6 +256,15 @@ service cloud.firestore {
     }
 
     // Each member's block list. Only they (and admins) can see it; the blocked person is never told.
+    // Push notification tokens for each of a member's devices, plus what they want to hear about.
+    // Only the owner reads or writes; the notification sender uses a service account.
+    match /pushTokens/{id} {
+      allow read: if isMe(id);
+      allow create, update: if isMe(id)
+        && request.resource.data.keys().hasOnly(['tokens','prefs','test'])
+        && request.resource.data.get('tokens', {}).size() <= 20;
+      allow delete: if isMe(id) || isAdmin();
+    }
     match /blocks/{id} {
       allow read: if isMe(id) || isAdmin();
       allow create, update: if isMe(id)

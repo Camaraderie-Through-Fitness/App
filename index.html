@@ -290,6 +290,10 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 #giveDlg .give-frame{height:min(720px,calc(100dvh - 150px));margin-top:10px;border-radius:12px;overflow:hidden;background:#fff}
 #giveDlg iframe{display:block;width:100%;height:100%;border:0}
 #giveDlg .give-alt{text-align:center;margin:10px 0 0;font-size:.9rem}
+.push-card{display:flex;gap:12px;align-items:flex-start;margin:0 0 14px}
+.push-card .em{font-size:1.4rem;line-height:1}
+.push-card p{margin:2px 0 10px}
+.push-card .row{display:flex;gap:8px;flex-wrap:wrap}
 .dlg-close{float:right;background:none;border:0;font-size:1.6rem;line-height:1;cursor:pointer;color:var(--muted)}
 input[type=email],input[type=password]{width:100%;min-height:44px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}
 
@@ -623,6 +627,7 @@ input[type=text],input[type=url],input[type=number],input[type=date],input[type=
   <main id="main">
   <!-- HOME -->
   <section id="tab-home">
+    <div id="homePush"></div>
     <div id="homeHooks"></div>
     <div id="homeMerch"></div>
     <div id="homeHero"></div>
@@ -730,6 +735,19 @@ input[type=text],input[type=url],input[type=number],input[type=date],input[type=
         <label class="check"><input type="checkbox" id="pListed"> Show me in the member list</label>
         <label class="check"><input type="checkbox" id="pRemind"> Email me a reminder the day before events I RSVP to</label>
         <p class="hint">Reminders go to <span id="pEmail"></span>. Only CTF admins can see your email.</p>
+      </div>
+
+      <div class="form-group" id="pushGroup">
+        <h4>Notifications <span class="hint">· this device</span></h4>
+        <p class="hint" id="pushState"></p>
+        <p id="pushOnWrap" hidden><button type="button" class="btn small" id="pushOn">Turn on notifications</button></p>
+        <div id="pushPrefs">
+          <label class="check"><input type="checkbox" data-pref="friends"> Friend requests</label>
+          <label class="check"><input type="checkbox" data-pref="comments"> Comments on my Fox Hole post</label>
+          <label class="check"><input type="checkbox" data-pref="foxhole"> New Fox Hole posts</label>
+          <label class="check"><input type="checkbox" data-pref="events"> Event reminders, 9 AM the day before</label>
+          <p style="margin-top:12px" id="pushTestWrap" hidden><button type="button" class="btn small ghost" id="pushTest">Send me a test notification</button></p>
+        </div>
       </div>
       <p style="margin-top:16px"><button class="btn" id="pSave">Save profile</button></p>
     </div>
@@ -1068,7 +1086,7 @@ input[type=text],input[type=url],input[type=number],input[type=date],input[type=
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signInWithRedirect, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, signOut, updateProfile, deleteUser, reauthenticateWithCredential, reauthenticateWithPopup, linkWithCredential, EmailAuthProvider, sendEmailVerification } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, collection, doc, onSnapshot, setDoc, addDoc, deleteDoc, getDoc, writeBatch, updateDoc, query, where, collectionGroup } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, collection, doc, onSnapshot, setDoc, addDoc, deleteDoc, getDoc, writeBatch, updateDoc, query, where, collectionGroup, deleteField } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyDNCS79D0OQeMqCbBWDKwGaq4BsHZjY1Kw",
@@ -1162,6 +1180,7 @@ function openProfile(welcome){
   $("#profileHead").classList.toggle("setup", welcoming);
   const mine=S.members[uid()];
   if(mine) fillProfile({...mine, ...(S.priv[uid()]||{})}); else showPhoto();
+  renderPush(); pushPerm().then(p=>{ S.push.perm=p; renderPush(); });
   showTab("profile");
   profileSnap = profileState();
 }
@@ -1252,7 +1271,7 @@ document.addEventListener("click", async e=>{
   const a=b.dataset.ob; obCollect();
   if(a==="back"){ OB.step=Math.max(0,OB.step-1); renderOnboarding(); return; }
   if(a==="nophoto"){ OB.photo=""; renderOnboarding(); return; }
-  if(a==="signout"){ endOnboarding(); signOut(auth); return; }
+  if(a==="signout"){ endOnboarding(); pushForget().finally(()=>signOut(auth)); return; }
   if(a==="next"){
     if(OB.step===1){
       if(!OB.name){ toast("Add your name."); $("#obName").focus(); return; }
@@ -1343,7 +1362,7 @@ $("#consentOk").addEventListener("click", async ()=>{
   catch(e){ console.error(e); $("#consentErr").textContent="Couldn't save. Check your connection and try again."; }
   finally{ b.disabled=false; }
 });
-$("#consentOut").addEventListener("click", ()=>{ $("#consentDlg").close(); signOut(auth); });
+$("#consentOut").addEventListener("click", ()=>{ $("#consentDlg").close(); pushForget().finally(()=>signOut(auth)); });
 
 // ---------- Report and block ----------
 function isBlocked(id){ return !!(id && id!==uid() && S.blocked && S.blocked.has(id)); }
@@ -1615,7 +1634,7 @@ function renderMerch(){
     <p class="hint merch-note">Net proceeds support CTF. This is a purchase, not a tax-deductible donation.</p>`;
 }
 function renderHome(){
-  renderHooksCall(); renderMerch();
+  renderHooksCall(); renderMerch(); renderHomePush();
   const h=S.home||{}, ph=homePhoto();
   $("#homeHero").innerHTML = ph ? `<div class="home-hero"><img src="${ph}" alt="CTF members at a recent event"></div>`
     : `<div class="home-hero fallback"><img src="logo.png" alt="Camaraderie Through Fitness badge"></div>`;
@@ -2307,6 +2326,112 @@ function renderSupport(){
   fill("#bizList","#dBiz","#cBiz",biz,"Nothing here yet. Add one below.");
 }
 
+// ---------- Push notifications ----------
+// Tokens live in pushTokens/{uid}: {tokens:{<hash>:{t,p,at}}, prefs:{friends,comments,foxhole,events}}.
+// The sender (push-worker/, a Cloudflare Worker) reads them with a service account.
+const VAPID_KEY="BEInozPOJnOXzotUXNuvBGzX5iRMg6EyUEy7yEsQj1VWdExaiq44G4iW3gvtlMIgP7T4z2kQ7clhFEm3o3yGo9M";
+const PUSH_DEFAULTS={friends:true, comments:true, foxhole:true, events:true};
+const PUSH_HOME_CARD=false; // turn on once the sender (push-worker) is deployed
+S.push={prefs:{...PUSH_DEFAULTS}, perm:"unknown", busy:false};
+function nativeFM(m,o={}){
+  const C=window.Capacitor, p=C&&C.Plugins&&C.Plugins.FirebaseMessaging;
+  if(p && typeof p[m]==="function") return p[m](o);
+  if(C && typeof C.nativePromise==="function") return C.nativePromise("FirebaseMessaging", m, o);
+  return Promise.reject(new Error("no-plugin"));
+}
+let webMsg;
+async function webMessaging(){
+  if(webMsg!==undefined) return webMsg;
+  try{ const m=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js");
+    webMsg = (await m.isSupported()) ? {m, msg:m.getMessaging(app)} : null; }catch(e){ console.warn("messaging", e); webMsg=null; }
+  return webMsg;
+}
+function pushKind(){
+  if(IS_NATIVE) return "native";
+  if("Notification" in window && "serviceWorker" in navigator && "PushManager" in window) return "web";
+  const ios=/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);
+  return ios ? "ios-tab" : "none";
+}
+async function pushPerm(){
+  const k=pushKind();
+  if(k==="native"){ try{ const r=await nativeFM("checkPermissions"); return r.receive==="granted"?"granted":r.receive==="denied"?"denied":"default"; }catch{ return "unavailable"; } }
+  if(k==="web") return Notification.permission;
+  return "unavailable";
+}
+async function tokenKey(t){ const h=await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return [...new Uint8Array(h)].slice(0,12).map(b=>b.toString(16).padStart(2,"0")).join(""); }
+async function pushToken(){
+  if(pushKind()==="native"){ const r=await nativeFM("getToken"); return r && r.token; }
+  const reg=await navigator.serviceWorker.register("/firebase-messaging-sw.js");
+  const w=await webMessaging(); if(!w) throw new Error("unsupported");
+  return w.m.getToken(w.msg, {vapidKey:VAPID_KEY, serviceWorkerRegistration:reg});
+}
+async function pushSave(){
+  const me=uid(); if(!me) return;
+  const t=await pushToken(); if(!t) throw new Error("no-token");
+  const key=await tokenKey(t);
+  await setDoc(doc(fs,"pushTokens",me), {tokens:{[key]:{t, p:pushKind()==="native"?"ios":"web", at:Date.now()}}, prefs:S.push.prefs}, {merge:true});
+  try{ localStorage.setItem("ctfPushKey", key); }catch{}
+}
+async function pushLoad(){
+  const me=uid(); if(!me) return;
+  try{ const d=await getDoc(doc(fs,"pushTokens",me)); if(d.exists()) S.push.prefs={...PUSH_DEFAULTS, ...(d.data().prefs||{})}; }catch(e){ console.warn("pushTokens", e.code); }
+  S.push.perm=await pushPerm();
+  if(S.push.perm==="granted") pushSave().catch(e=>console.warn("push refresh", e));
+  renderPush(); renderHomePush();
+}
+// Signing out: stop sending this device the old account's notifications.
+async function pushForget(){
+  const me=uid(); let key=null; try{ key=localStorage.getItem("ctfPushKey"); }catch{}
+  if(!me || !key) return;
+  try{ await updateDoc(doc(fs,"pushTokens",me), {["tokens."+key]:deleteField()}); }catch(e){ console.warn("push forget", e.code); }
+  try{ localStorage.removeItem("ctfPushKey"); }catch{}
+}
+async function pushEnable(){
+  if(S.push.busy) return; S.push.busy=true; renderPush(); renderHomePush();
+  try{
+    if(pushKind()==="native"){ const r=await nativeFM("requestPermissions"); S.push.perm = r.receive==="granted"?"granted":"denied"; }
+    else S.push.perm = await Notification.requestPermission();
+    if(S.push.perm!=="granted"){ toast("Notifications are off. You can turn them on later in your settings."); return; }
+    await pushSave(); toast("Notifications are on.");
+  }catch(e){ console.error("push enable", e); toast("Couldn't turn on notifications on this device."); }
+  finally{ S.push.busy=false; renderPush(); renderHomePush(); }
+}
+function renderPush(){
+  if(!S.push || !$("#pushGroup")) return;
+  const k=pushKind(), p=S.push.perm, on=p==="granted";
+  $("#pushState").textContent =
+    k==="ios-tab" ? "On iPhone, add the CTF app to your Home Screen first (Share, then Add to Home Screen). Then open it from there and turn on notifications here." :
+    k==="none" || p==="unavailable" ? "This browser can't show notifications. Try the CTF app on your phone." :
+    p==="denied" ? "Notifications are blocked for CTF on this device. Turn them on in your phone or browser settings, then come back here." :
+    on ? "Notifications are on for this device. Pick what you want to hear about:" :
+    "Get a heads-up on your phone for the things you pick below.";
+  $("#pushOnWrap").hidden = on || p==="denied" || p==="unavailable" || k==="ios-tab" || k==="none";
+  $("#pushOn").disabled = S.push.busy;
+  $("#pushTestWrap").hidden = !on;
+  document.querySelectorAll("#pushPrefs input[data-pref]").forEach(i=>{ i.checked = S.push.prefs[i.dataset.pref]!==false; });
+}
+function renderHomePush(){
+  const box=$("#homePush"); if(!box || !S.push) return;
+  let dismissed=false; try{ dismissed=localStorage.getItem("ctfPushAsk")==="no"; }catch{}
+  const k=pushKind(), show = PUSH_HOME_CARD && S.user && !dismissed && (k==="web"||k==="native") && S.push.perm==="default";
+  box.innerHTML = show ? `<div class="panel push-card"><span class="em" aria-hidden="true">🔔</span><div><b>Turn on notifications</b>
+    <p class="hint">Hear about friend requests, comments on your posts, and events you RSVP'd to.</p>
+    <div class="row"><button class="btn small" id="pushCardOn"${S.push.busy?" disabled":""}>Turn on</button><button class="btn small ghost" id="pushCardNo">Not now</button></div></div></div>` : "";
+}
+document.addEventListener("click", e=>{
+  if(e.target.closest("#pushOn, #pushCardOn")) pushEnable();
+  if(e.target.closest("#pushTest") && uid()){
+    pushSave().then(()=>setDoc(doc(fs,"pushTokens",uid()), {test:Date.now()}, {merge:true}))
+      .then(()=>toast("Test sent. It should arrive within a minute or two."), e=>{ console.error(e); toast("Couldn't send a test from this device."); });
+  }
+  if(e.target.closest("#pushCardNo")){ try{ localStorage.setItem("ctfPushAsk","no"); }catch{} renderHomePush(); }
+});
+document.addEventListener("change", async e=>{
+  const i=e.target.closest("#pushPrefs input[data-pref]"); if(!i || !uid()) return;
+  S.push.prefs[i.dataset.pref]=i.checked;
+  try{ await setDoc(doc(fs,"pushTokens",uid()), {prefs:{[i.dataset.pref]:i.checked}}, {merge:true}); }catch(e){ writeFailed(e); }
+});
+
 // Zeffy donation form: on the web it opens as a pop-up inside the app.
 // In the App Store / Play Store app it always opens in the phone's browser (Apple 3.2.2).
 function zeffyEmbed(u){ const m=/^https:\/\/www\.zeffy\.com\/(?:[a-z]{2}-[A-Z]{2}\/)?(?:embed\/)?donation-form\/([\w-]+)/.exec(u||""); return m ? `https://www.zeffy.com/embed/donation-form/${m[1]}` : ""; }
@@ -2581,7 +2706,7 @@ $("#shareCopy").addEventListener("click", async ()=>{
 });
 $("#profileBack").addEventListener("click", ()=>{ if(!okToLeaveProfile()) return; if(welcoming) markWelcomed(); profileSnap=null; showTab(lastTab); });
 $("#personBack").addEventListener("click", ()=>{ personId=null; showTab(lastTab); });
-$("#signOutBtn").addEventListener("click", async ()=>{ await signOut(auth); closeAuth(); toast("Signed out."); });
+$("#signOutBtn").addEventListener("click", async ()=>{ await pushForget(); await signOut(auth); closeAuth(); toast("Signed out."); });
 
 // ---------- Set a password (Google-only accounts, so they can use email sign-in in the iPhone app) ----------
 // Only offered while signed in with Google, which proves they own the account. No email link needed.
@@ -2645,7 +2770,7 @@ $("#delGo").addEventListener("click", async ()=>{
     err.textContent="Deleting your data…"; phase="data";
     // 2. Remove everything this person owns. Missing items are fine.
     const del = ref => deleteDoc(ref).catch(e=>console.warn("skip", ref.path, e.code));
-    const jobs=[ "members","private","contacts","rsvps","stories","storyPhotos","seen","reimb","cache","blocks","consent" ].map(c=>del(doc(fs,c,me)));
+    const jobs=[ "members","private","contacts","rsvps","stories","storyPhotos","seen","reimb","cache","blocks","consent","pushTokens" ].map(c=>del(doc(fs,c,me)));
     Object.keys(S.cache||{}).forEach(pid=>jobs.push(del(doc(fs,"cache",me,"posts",pid))));
     Object.entries(S.buddies||{}).forEach(([pid])=>jobs.push(del(doc(fs,"buddies",pid))));
     Object.entries(S.salutes||{}).forEach(([sid,set])=>set.forEach(u=>{ if(u===me || sid===me) jobs.push(del(doc(fs,threadCol(sid),sid,"salutes",u))); }));
@@ -3427,6 +3552,8 @@ async function shareEvent(id){
   catch{ prompt("Copy this invite:", text); }
 }
 // Opening a shared event link: go to that event once signed in.
+// Notification links open a tab: ?go=events | stories | members.
+(()=>{ try{ const g=new URLSearchParams(location.search).get("go"); if(g && ["events","stories","members"].includes(g)){ sessionStorage.setItem("ctfTab", g); sessionStorage.removeItem("ctfScroll"); history.replaceState(null,"",location.pathname); } }catch{} })();
 const SHARED_EVENT=(()=>{ try{ const q=new URLSearchParams(location.search).get("event"); if(q){ sessionStorage.setItem("ctfOpenEvent", q); history.replaceState(null,"",location.pathname); } return sessionStorage.getItem("ctfOpenEvent"); }catch{ return null; } })();
 function openSharedEvent(){
   let id=null; try{ id=sessionStorage.getItem("ctfOpenEvent"); }catch{}
@@ -3621,7 +3748,7 @@ onAuthStateChanged(auth, async u=>{
     S.memberView = S.realAdmin && memberViewPref(); S.admin = S.realAdmin && !S.memberView;
     try{ const d=await getDoc(doc(fs,"approved",u.uid)); S.approvedIds[u.uid]=d.exists()?d.data():undefined; S.approved = computeApproved(S.approvedIds[u.uid]); }catch(e){ console.error(e); S.approved = computeApproved(undefined); }
     try{ const c=await getDoc(doc(fs,"contacts",u.uid)); S.contact=c.exists()?c.data():null; }catch(e){ S.contact=null; }
-    syncContact(); markSeen();
+    syncContact(); markSeen(); pushLoad();
     subscribeMembers();
     setView(); window.scrollTo(0,0);
     // A shared event link wins over restoring the last page.

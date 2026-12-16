@@ -55,7 +55,7 @@ jobs:
           node-version: 20
 
       - name: Install Capacitor
-        run: npm install --no-audit --no-fund 2>&1 | tee -a "$RUNNER_TEMP/build.log"
+        run: npm install --no-audit --no-fund --legacy-peer-deps 2>&1 | tee -a "$RUNNER_TEMP/build.log"
 
       - name: Create the iOS project
         run: |
@@ -64,6 +64,35 @@ jobs:
           cp index.html privacy.html support.html accessibility.html logo.png manifest.webmanifest www/
           npx cap add ios 2>&1 | tee -a "$L"
           npx cap sync ios 2>&1 | tee -a "$L"
+
+      # Push notifications: Firebase Cloud Messaging (plugin @capacitor-firebase/messaging).
+      - name: Push notification setup
+        run: |
+          L="$RUNNER_TEMP/build.log"
+          cp ios-build/GoogleService-Info.plist ios/App/App/GoogleService-Info.plist
+          cat > ios/App/App/App.entitlements <<'XML'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>aps-environment</key>
+            <string>production</string>
+          </dict>
+          </plist>
+          XML
+          plutil -lint ios/App/App/App.entitlements | tee -a "$L"
+          # Point the App target (only it uses App/Info.plist) at the entitlements file.
+          perl -0pi -e 's#(\n(\s*)INFOPLIST_FILE = App/Info.plist;)#\n$2CODE_SIGN_ENTITLEMENTS = App/App.entitlements;$1#g' ios/App/App.xcodeproj/project.pbxproj
+          grep -c "CODE_SIGN_ENTITLEMENTS = App/App.entitlements" ios/App/App.xcodeproj/project.pbxproj | tee -a "$L"
+          # AppDelegate: start Firebase (options from GoogleService-Info.plist) and hand the APNs token to the plugin.
+          A=ios/App/App/AppDelegate.swift
+          perl -0pi -e 's/import Capacitor\n/import Capacitor\nimport FirebaseCore\n/' "$A"
+          perl -0pi -e 's#(didFinishLaunchingWithOptions[^{]*\{)#$1\n        if FirebaseApp.app() == nil, let path = Bundle.main.path(forResource: "GoogleService-Info", ofType: "plist"), let opts = FirebaseOptions(contentsOfFile: path) {\n            FirebaseApp.configure(options: opts)\n        } else if FirebaseApp.app() == nil {\n            let opts = FirebaseOptions(googleAppID: "1:874517460510:ios:d5bca3a8aa3d3519a4600f", gcmSenderID: "874517460510")\n            opts.apiKey = "AIzaSyDQXUqKctIZSAjzHUCeIiVz7-PnNyx36-E"\n            opts.projectID = "ctf-community-app"\n            opts.bundleID = "org.camaraderietf.app"\n            opts.storageBucket = "ctf-community-app.firebasestorage.app"\n            FirebaseApp.configure(options: opts)\n        }#' "$A"
+          perl -0pi -e 's#\}\s*\z#\n    func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {\n        NotificationCenter.default.post(name: .capacitorDidRegisterForRemoteNotifications, object: deviceToken)\n    }\n\n    func application(_ application: UIApplication, didFailToRegisterForRemoteNotificationsWithError error: Error) {\n        NotificationCenter.default.post(name: .capacitorDidFailToRegisterForRemoteNotifications, object: error)\n    }\n}\n#' "$A"
+          for want in "import FirebaseCore" "FirebaseApp.configure" "capacitorDidRegisterForRemoteNotifications"; do
+            grep -q "$want" "$A" || { echo "error: AppDelegate patch missing: $want" | tee -a "$L"; cat "$A" | tee -a "$L"; exit 1; }
+          done
+          echo "--- AppDelegate.swift ---" >> "$L"; cat "$A" >> "$L"
 
       - name: Icon, splash screen and app settings
         run: |
@@ -97,6 +126,28 @@ jobs:
             TARGETED_DEVICE_FAMILY=1 \
             CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" MARKETING_VERSION=1.0 \
             archive 2>&1 | tee -a "$RUNNER_TEMP/build.log"
+
+      # Sign a local copy first so the log shows the push entitlement made it in.
+      - name: Check push entitlement
+        run: |
+          L="$RUNNER_TEMP/build.log"
+          sed 's#<string>upload</string>#<string>export</string>#' ios-build/ExportOptions.plist > "$RUNNER_TEMP/LocalExport.plist"
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/LocalExport.plist" \
+            -exportPath "$RUNNER_TEMP/local" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/AuthKey.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            2>&1 | tail -20 | tee -a "$L"
+          IPA=$(ls "$RUNNER_TEMP"/local/*.ipa | head -1)
+          mkdir -p "$RUNNER_TEMP/ipa" && cd "$RUNNER_TEMP/ipa" && unzip -q -o "$IPA"
+          echo "--- signed entitlements ---" | tee -a "$L"
+          codesign -d --entitlements - Payload/App.app 2>&1 | tee -a "$L"
+          if ! codesign -d --entitlements - Payload/App.app 2>&1 | grep -q "aps-environment"; then
+            echo "error: the signed app has no aps-environment entitlement; push would not work" | tee -a "$L"; exit 1
+          fi
 
       - name: Upload to App Store Connect (TestFlight)
         run: |
