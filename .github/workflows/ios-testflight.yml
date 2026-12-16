@@ -127,6 +127,19 @@ jobs:
             CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" MARKETING_VERSION=1.0 \
             archive 2>&1 | tee -a "$RUNNER_TEMP/build.log"
 
+      # The archive is built unsigned, so it carries no entitlements and the export would drop push.
+      # Ad-hoc sign it with App.entitlements; the export then re-signs for the App Store and keeps them.
+      - name: Add entitlements to the archive
+        run: |
+          L="$RUNNER_TEMP/build.log"
+          APP="$RUNNER_TEMP/App.xcarchive/Products/Applications/App.app"
+          find "$APP/Frameworks" -maxdepth 1 \( -name "*.framework" -o -name "*.dylib" \) -print0 2>/dev/null | while IFS= read -r -d '' f; do
+            codesign --force --sign - --timestamp=none "$f" 2>&1 | tee -a "$L"
+          done
+          codesign --force --sign - --timestamp=none --entitlements ios/App/App/App.entitlements "$APP" 2>&1 | tee -a "$L"
+          echo "--- archive entitlements ---" | tee -a "$L"
+          codesign -d --entitlements - "$APP" 2>&1 | tee -a "$L"
+
       # Sign a local copy first so the log shows the push entitlement made it in.
       - name: Check push entitlement
         run: |
