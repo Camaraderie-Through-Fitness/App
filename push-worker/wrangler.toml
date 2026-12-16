@@ -2,7 +2,7 @@
 name = "ctf-push"
 main = "src/index.js"
 compatibility_date = "2025-01-01"
-workers_dev = true
+workers_dev = false   # no public URL needed; it only runs on the schedule
 
 [triggers]
 crons = ["* * * * *"]   # every minute
